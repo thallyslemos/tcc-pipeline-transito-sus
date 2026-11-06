@@ -35,6 +35,12 @@ test("exibe analise temporal sem erros de fetch", async ({ page }) => {
   await expect(page.getByText("Mes de pico", { exact: true })).toBeVisible();
   await expect(page.getByText("Razao fim de semana / dia util", { exact: true })).toBeVisible();
   await expect(page.getByText("Municipios com concentracao temporal")).toBeVisible();
+  const contagem = page.getByRole("button", { name: "Contagem absoluta" });
+  const media = page.getByRole("button", { name: "Media por dia no mes" });
+  await expect(contagem).toHaveAttribute("aria-pressed", "true");
+  await media.click();
+  await expect(media).toHaveAttribute("aria-pressed", "true");
+  await expect(contagem).toHaveAttribute("aria-pressed", "false");
 });
 
 test("exibe ranking municipal e permite ordenacao", async ({ page }) => {
@@ -66,6 +72,12 @@ test("carrega a camada geográfica do mapa", async ({ page }) => {
   await page.goto("/mapa");
   await expect(page.getByRole("heading", { name: "Mapa SIM" })).toBeVisible();
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
+  const absolutos = page.getByRole("button", { name: "Obitos absolutos" });
+  const taxa = page.getByRole("button", { name: "Taxa / 100 mil", exact: true });
+  await expect(taxa).toHaveAttribute("aria-pressed", "true");
+  await absolutos.click();
+  await expect(absolutos).toHaveAttribute("aria-pressed", "true");
+  await expect(taxa).toHaveAttribute("aria-pressed", "false");
   expect(apiErrors).toEqual([]);
 });
 
@@ -94,7 +106,7 @@ test("aplica filtro de veiculo no mapa e habilita taxa veicular com frota paread
   const vehicleRateButton = page.getByRole("button", { name: "Taxa / 10 mil veiculos" });
   await expect(vehicleRateButton).toBeEnabled();
   await vehicleRateButton.click();
-  await expect(vehicleRateButton).toHaveAttribute("style", /brand-soft/);
+  await expect(vehicleRateButton).toHaveAttribute("aria-pressed", "true");
 });
 
 test("carrega mapa de fluxos residencia-ocorrencia", async ({ page }) => {

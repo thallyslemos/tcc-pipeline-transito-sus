@@ -31,6 +31,8 @@ export default function MapaPage() {
   );
 }
 
+const CLASSE_ESCALA = "rounded-lg px-3 py-1.5 bg-[var(--surface)] transition-colors enabled:hover:bg-[var(--sunken)] aria-pressed:bg-[var(--brand-soft)] enabled:aria-pressed:hover:bg-[var(--brand-soft)] focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-50";
+
 function MapaContent() {
   const { recorte: filters, setRecorte, patchRecorte, registrarAnosDisponiveis } = useRecorte();
   const [anos, setAnos] = useState<number[]>([]);
@@ -126,26 +128,26 @@ function MapaContent() {
         <button
           type="button"
           onClick={() => setEscala("total")}
-          className="rounded-lg px-3 py-1.5"
-          style={{ backgroundColor: escala === "total" ? "var(--brand-soft)" : "var(--surface)" }}
+          aria-pressed={escala === "total"}
+          className={CLASSE_ESCALA}
         >
           Obitos absolutos
         </button>
         <button
           type="button"
           onClick={() => setEscala("relative")}
-          className="rounded-lg px-3 py-1.5"
-          style={{ backgroundColor: escala === "relative" ? "var(--brand-soft)" : "var(--surface)" }}
+          aria-pressed={escala === "relative"}
+          className={CLASSE_ESCALA}
         >
           Taxa / 100 mil
         </button>
         <button
           type="button"
           onClick={() => setEscala("vehicle_rate")}
+          aria-pressed={escala === "vehicle_rate"}
           disabled={!vehicleRateAvailable}
           title={vehicleRateAvailable ? "Taxa calculada com frota SENATRAN" : "Taxa indisponivel sem denominador SENATRAN"}
-          className="rounded-lg px-3 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ backgroundColor: escala === "vehicle_rate" ? "var(--brand-soft)" : "var(--surface)" }}
+          className={CLASSE_ESCALA}
         >
           Taxa / 10 mil veiculos
         </button>

@@ -71,6 +71,8 @@ export default function TemporalPage() {
   );
 }
 
+const CLASSE_MODO_MENSAL = "rounded-lg px-3 py-1.5 bg-[var(--surface)] transition-colors enabled:hover:bg-[var(--sunken)] aria-pressed:bg-[var(--brand-soft)] enabled:aria-pressed:hover:bg-[var(--brand-soft)] focus-visible:ring-2 focus-visible:ring-[var(--brand)]";
+
 function TemporalContent() {
   const { recorte: filters, setRecorte, patchRecorte, registrarAnosDisponiveis } = useRecorte();
   const [anos, setAnos] = useState<number[]>([]);
@@ -405,16 +407,16 @@ function TemporalContent() {
             <span>Serie mensal:</span>
             <button
               type="button"
-              className="rounded-lg px-3 py-1.5"
-              style={{ backgroundColor: modoSerieMensal === "obitos" ? "var(--brand-soft)" : "var(--surface)" }}
+              className={CLASSE_MODO_MENSAL}
+              aria-pressed={modoSerieMensal === "obitos"}
               onClick={() => setModoSerieMensal("obitos")}
             >
               Contagem absoluta
             </button>
             <button
               type="button"
-              className="rounded-lg px-3 py-1.5"
-              style={{ backgroundColor: modoSerieMensal === "media_diaria" ? "var(--brand-soft)" : "var(--surface)" }}
+              className={CLASSE_MODO_MENSAL}
+              aria-pressed={modoSerieMensal === "media_diaria"}
               onClick={() => setModoSerieMensal("media_diaria")}
             >
               Media por dia no mes

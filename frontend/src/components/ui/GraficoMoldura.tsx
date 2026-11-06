@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
 import type { TermoAjuda } from "@/content/ajuda";
 import { medidas, type MedidaId } from "@/content/medidas";
@@ -47,15 +47,22 @@ export default function GraficoMoldura({
   className,
 }: Props) {
   const molduraRef = useRef<HTMLDivElement>(null);
-  const [exportando, setExportando] = useState(false);
+  const [exportacao, setExportacao] = useState<"pronta" | "exportando" | "sucesso" | "erro">("pronta");
+
+  useEffect(() => {
+    if (exportacao !== "sucesso") return;
+    const timeout = setTimeout(() => setExportacao("pronta"), 2000);
+    return () => clearTimeout(timeout);
+  }, [exportacao]);
 
   const aoExportar = async () => {
-    if (!molduraRef.current || !nomeArquivoPng || exportando) return;
-    setExportando(true);
+    if (!molduraRef.current || !nomeArquivoPng || exportacao === "exportando") return;
+    setExportacao("exportando");
     try {
       await exportarPng(molduraRef.current, nomeArquivoPng);
-    } finally {
-      setExportando(false);
+      setExportacao("sucesso");
+    } catch {
+      setExportacao("erro");
     }
   };
 
@@ -74,16 +81,23 @@ export default function GraficoMoldura({
             <button
               type="button"
               onClick={aoExportar}
-              disabled={exportando}
+              disabled={exportacao === "exportando"}
               className="text-[11px] underline disabled:opacity-50 rounded outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-1"
               style={{ color: "var(--brand)" }}
             >
-              {exportando ? "Exportando..." : "Exportar PNG"}
+              {exportacao === "exportando" ? "Exportando..." : exportacao === "sucesso" ? "Exportado!" : "Exportar PNG"}
             </button>
           )}
           {termoAjuda && <InfoTip termo={termoAjuda} variante="colchete" />}
         </div>
       </div>
+      {nomeArquivoPng && (
+        <p role="status" className={exportacao === "erro" ? "mb-2 text-xs" : "sr-only"}>
+          {exportacao === "erro" && "Não foi possível exportar o gráfico. Tente novamente."}
+          {exportacao === "exportando" && "Exportando figura PNG..."}
+          {exportacao === "sucesso" && "Figura PNG exportada."}
+        </p>
+      )}
       <p className="mb-3 text-[13px]" style={{ color: "var(--ink-2)" }}>
         {metodo[medidaId]}
       </p>

@@ -1,8 +1,30 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { exportarPng } from "@/lib/exportar/rasterizar";
 import GraficoMoldura from "./GraficoMoldura";
 
+vi.mock("@/lib/exportar/rasterizar", () => ({ exportarPng: vi.fn() }));
+
 describe("GraficoMoldura", () => {
+  it("anuncia a exportação em andamento e confirma o sucesso", async () => {
+    vi.mocked(exportarPng).mockResolvedValueOnce(undefined);
+    render(<GraficoMoldura medidaId="serie_mensal_obitos" nomeArquivoPng="serie.png"><div /></GraficoMoldura>);
+
+    fireEvent.click(screen.getByRole("button", { name: "Exportar PNG" }));
+    expect(screen.getByRole("button", { name: "Exportando..." })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: "Exportado!" })).toBeEnabled();
+    expect(screen.getByRole("status")).toHaveTextContent("Figura PNG exportada.");
+  });
+
+  it("informa falha e permite tentar a exportação novamente", async () => {
+    vi.mocked(exportarPng).mockRejectedValueOnce(new Error("Falha de captura"));
+    render(<GraficoMoldura medidaId="serie_mensal_obitos" nomeArquivoPng="serie.png"><div /></GraficoMoldura>);
+
+    fireEvent.click(screen.getByRole("button", { name: "Exportar PNG" }));
+    expect(await screen.findByText(/Não foi possível exportar/)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Exportar PNG" })).toBeEnabled();
+  });
+
   it("renderiza a Camada 1 (titulo de medida) e a Camada 2 (nota de metodo), fixas", () => {
     render(
       <GraficoMoldura medidaId="distribuicao_dia_semana">
