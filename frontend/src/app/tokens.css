@@ -38,7 +38,7 @@
   --hairline:  #C9C9C3;   /* divisória interna, contorno de feição no mapa */
   --ink:       #22262B;   /* texto primário            · 15,2:1 no branco  */
   --ink-2:     #5B6169;   /* texto secundário e notas  ·  6,3:1 AA         */
-  --ink-3:     #838A92;   /* rótulo mono, meta         ·  3,5:1 AA-large   */
+  --ink-3:     #656B73;   /* rótulo mono, meta         ·  5,4:1 AA         */
   /* Nao faz parte da proposta original — extensao minima (Fase 11): o
      app ja usava um fundo semitransparente pro backdrop do menu mobile
      e o design system nao propoe um equivalente novo. */
@@ -151,7 +151,7 @@
 [data-theme="dark"], .dark {
   --canvas:   #16181B;   --surface:  #1D2024;   --sunken:   #22262B;
   --border:   #2E3238;   --hairline: #3D424A;
-  --ink:      #EDEDEA;   --ink-2:    #A9AEB4;   --ink-3:    #7C838B;
+  --ink:      #EDEDEA;   --ink-2:    #A9AEB4;   --ink-3:    #9399A1;
   --overlay:  rgba(0, 0, 0, 0.6);
 
   --brand:      #7FA8DA;  --brand-ink: #A8C4E6;

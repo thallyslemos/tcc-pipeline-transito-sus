@@ -7,6 +7,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ChevronDown, GitBranch } from "lucide-react";
 import KpiStat from "@/components/ui/KpiStat";
 import BarraDeRecorte from "@/components/ui/BarraDeRecorte";
+import BotaoExportarAcademico from "@/components/ui/BotaoExportarAcademico";
 import {
   fetchSimAnos,
   fetchSimFluxos,
@@ -361,12 +362,14 @@ function FluxosContent() {
         {/* Ano */}
         <div className="flex flex-col gap-1">
           <label
+            htmlFor="fluxos-ano"
             className="text-[11px] font-medium uppercase tracking-wider"
             style={{ color: "var(--ink-2)" }}
           >
             Ano
           </label>
           <select
+            id="fluxos-ano"
             value={ano ?? ""}
             onChange={(e) =>
               patchRecorte({
@@ -392,12 +395,14 @@ function FluxosContent() {
         {/* Veiculo */}
         <div className="flex flex-col gap-1">
           <label
+            htmlFor="fluxos-veiculo"
             className="text-[11px] font-medium uppercase tracking-wider"
             style={{ color: "var(--ink-2)" }}
           >
             Veiculo
           </label>
           <select
+            id="fluxos-veiculo"
             value={tipoVeiculo ?? ""}
             onChange={(e) =>
               patchRecorte({ tipo_veiculo: e.target.value || undefined })
@@ -519,19 +524,35 @@ function FluxosContent() {
 
       {/* Map */}
       {fluxo && geoData && !loading && (
-        <div
-          className="h-[520px] overflow-hidden rounded-xl"
-          style={{
-            backgroundColor: "var(--surface)",
-            border: "1px solid var(--border)",
-          }}
-        >
-          <FluxoMapView
-            geoData={geoData}
-            arestas={fluxo.arestas}
-            codigoAlvo={codigoAlvo}
-            direcao={direcao}
-          />
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <BotaoExportarAcademico
+              params={{
+                tipo: "fluxos_mapa",
+                municipio: codigoAlvo,
+                direcao,
+                ano,
+                tipo_veiculo: tipoVeiculo || undefined,
+              }}
+              rotulo="Mapa de fluxos PNG (360 DPI)"
+              incluirPdf
+              incluirSvg
+            />
+          </div>
+          <div
+            className="h-[520px] overflow-hidden rounded-xl"
+            style={{
+              backgroundColor: "var(--surface)",
+              border: "1px solid var(--border)",
+            }}
+          >
+            <FluxoMapView
+              geoData={geoData}
+              arestas={fluxo.arestas}
+              codigoAlvo={codigoAlvo}
+              direcao={direcao}
+            />
+          </div>
         </div>
       )}
 

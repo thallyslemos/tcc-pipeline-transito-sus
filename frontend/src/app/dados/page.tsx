@@ -2,6 +2,7 @@
 
 import { AlertTriangle } from "lucide-react";
 import { useEffect, useState } from "react";
+import BotaoExportarAcademico from "@/components/ui/BotaoExportarAcademico";
 import {
   fetchSimMetadata,
   fetchSimMunicipios,
@@ -63,13 +64,21 @@ export default function DadosPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-bold" style={{ color: "var(--ink)" }}>
-          Dados e metadados
-        </h1>
-        <p className="text-xs" style={{ color: "var(--ink-2)" }}>
-          Fontes, cobertura, grao, hashes e consulta paginada dos marts SIM.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-lg font-bold" style={{ color: "var(--ink)" }}>
+            Dados e metadados
+          </h1>
+          <p className="text-xs" style={{ color: "var(--ink-2)" }}>
+            Fontes, cobertura, grao, hashes e consulta paginada dos marts SIM.
+          </p>
+        </div>
+        <BotaoExportarAcademico
+          params={{ tipo: "catalogo_metadados" }}
+          rotulo="Catálogo PNG (360 DPI)"
+          incluirPdf
+          incluirSvg
+        />
       </div>
 
       <div className="grid gap-3 md:grid-cols-2">
@@ -84,13 +93,13 @@ export default function DadosPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <h2
-                className="text-sm font-semibold"
+                className="min-w-0 break-all text-sm font-semibold"
                 style={{ color: "var(--ink)" }}
               >
                 {dataset.id}
               </h2>
               <span
-                className="rounded-full px-2 py-0.5 text-[10px]"
+                className="shrink-0 rounded-full px-2 py-0.5 text-[10px]"
                 style={{
                   backgroundColor: (
                     STATUS_STYLE[dataset.status] ?? STATUS_STYLE.partial
@@ -127,20 +136,20 @@ export default function DadosPage() {
           >
             <div className="flex items-start justify-between gap-3">
               <h2
-                className="flex items-center gap-1.5 text-sm font-semibold"
+                className="flex min-w-0 items-center gap-1.5 break-all text-sm font-semibold"
                 style={{ color: "var(--ink)" }}
               >
                 {dataset.id}
                 <AlertTriangle
-                  className="h-3.5 w-3.5"
+                  className="h-3.5 w-3.5 shrink-0"
                   style={{ color: "var(--attention)" }}
                 />
               </h2>
               <span
-                className="rounded-full px-2 py-0.5 text-[10px]"
+                className="shrink-0 rounded-full px-2 py-0.5 text-[10px]"
                 style={{
                   backgroundColor: "var(--attention-soft)",
-                  color: "var(--attention)",
+                  color: "var(--attention-ink)",
                 }}
               >
                 preliminary
@@ -180,7 +189,7 @@ export default function DadosPage() {
           dimensao {dimensao}, todos os anos.
         </p>
         {popCobertura && popCobertura.total_municipio_ano > 0 ? (
-          <div className="mt-3 grid grid-cols-3 gap-3 text-center">
+          <div className="mt-3 grid grid-cols-1 gap-3 text-center sm:grid-cols-3">
             <div
               className="rounded-lg p-3"
               style={{ backgroundColor: "var(--ok-soft)" }}
@@ -202,7 +211,7 @@ export default function DadosPage() {
             >
               <p
                 className="text-lg font-bold"
-                style={{ color: "var(--attention)" }}
+                style={{ color: "var(--attention-ink)" }}
               >
                 {formatNumber(popCobertura.estimada)}
               </p>

@@ -19,6 +19,7 @@ import ThemedTooltip from "@/components/charts/ThemedTooltip";
 import { AlertTriangle } from "lucide-react";
 
 import GraficoMoldura from "@/components/ui/GraficoMoldura";
+import BotaoExportarAcademico from "@/components/ui/BotaoExportarAcademico";
 import Lede from "@/components/ui/Lede";
 import KpiStat from "@/components/ui/KpiStat";
 import RankedBar from "@/components/ui/RankedBar";
@@ -324,6 +325,23 @@ function DashboardContent() {
         aoClicarExportar={exportarMunicipiosCsv}
       />
 
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <BotaoExportarAcademico
+          params={{
+            tipo: "painel_sintese",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+          }}
+          rotulo="Síntese 2x2 (PNG 360 DPI)"
+          incluirPdf
+          incluirSvg
+        />
+      </div>
+
       <Lede rotulo="Panorama do recorte" leitura={leituraPainel} />
 
       {/* Auditoria A1: "Fonte" e "Geografia" saem daqui — sao metadado, nao
@@ -361,6 +379,15 @@ function DashboardContent() {
           termoAjuda="serie_mensal_obitos"
           proveniencia={proveniencia}
           nomeArquivoPng={nomeArquivoPng("seriemensal")}
+          exportacaoAcademica={{
+            tipo: "painel_serie_mensal",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+          }}
         >
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={data.obitos_por_mes}>
@@ -398,6 +425,15 @@ function DashboardContent() {
           termoAjuda="evolucao_anual_obitos"
           proveniencia={proveniencia}
           nomeArquivoPng={nomeArquivoPng("evolucaoanual")}
+          exportacaoAcademica={{
+            tipo: "painel_evolucao_anual",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+          }}
         >
           {/* Auditoria M4: com um unico ano no filtro, "evolucao anual"
               vira 1 ponto so — nao e uma serie, e um numero disfarcado
@@ -430,6 +466,15 @@ function DashboardContent() {
           termoAjuda="obitos_por_tipo_veiculo"
           proveniencia={proveniencia}
           nomeArquivoPng={nomeArquivoPng("tipoveiculo")}
+          exportacaoAcademica={{
+            tipo: "painel_tipo_veiculo",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+          }}
         >
           <RankedBar itens={itensVeiculo} corPorItem={corCategoriaVeiculo} />
         </GraficoMoldura>
@@ -439,6 +484,15 @@ function DashboardContent() {
           termoAjuda="obitos_por_faixa_etaria"
           proveniencia={proveniencia}
           nomeArquivoPng={nomeArquivoPng("faixaetaria")}
+          exportacaoAcademica={{
+            tipo: "painel_faixa_etaria",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+          }}
         >
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={data.obitos_por_faixa_etaria} layout="vertical">
@@ -463,6 +517,15 @@ function DashboardContent() {
           termoAjuda="distribuicao_por_sexo"
           proveniencia={proveniencia}
           nomeArquivoPng={nomeArquivoPng("sexo")}
+          exportacaoAcademica={{
+            tipo: "painel_sexo",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+          }}
         >
           <RankedBar itens={itensSexo} />
         </GraficoMoldura>
@@ -474,6 +537,16 @@ function DashboardContent() {
           termoAjuda="ranking_municipios_obitos"
           proveniencia={proveniencia}
           nomeArquivoPng={nomeArquivoPng("rankingmunicipios")}
+          exportacaoAcademica={{
+            tipo: "painel_ranking_municipios",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+            ordenar_por: "obitos",
+          }}
         >
           <ResponsiveContainer width="100%" height={260}>
             <BarChart data={topMunicipios} layout="vertical" margin={{ left: 20, right: 10 }}>

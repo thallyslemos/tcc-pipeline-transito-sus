@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, ArrowUpDown } from "lucide-react";
 
 import FilterBar from "@/components/filters/FilterBar";
 import BarraDeRecorte from "@/components/ui/BarraDeRecorte";
+import BotaoExportarAcademico from "@/components/ui/BotaoExportarAcademico";
 import Lede from "@/components/ui/Lede";
 import { fetchSimAnos, fetchSimMunicipios } from "@/lib/api";
 import { formatNumber, formatTaxa100k, formatTaxa10k } from "@/lib/format";
@@ -171,21 +172,43 @@ function RankingContent() {
           contagem x taxa) — os dados ja estao na propria tabela. */}
       <Lede rotulo="Contagem x taxa" leitura={leituraRanking} />
 
-      <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: "var(--ink-2)" }}>
-        <button className={`rounded-lg px-3 py-1.5 transition-colors hover:bg-[var(--sunken)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${sortMode === "rate" ? "bg-[var(--brand-soft)]" : "bg-[var(--surface)]"}`} aria-pressed={sortMode === "rate"} onClick={() => setSortMode("rate")}>Taxa / 100 mil</button>
-        <button
-          className={`rounded-lg px-3 py-1.5 transition-colors hover:bg-[var(--sunken)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:opacity-40 disabled:hover:bg-[var(--surface)] ${sortMode === "vehicle_rate" ? "bg-[var(--brand-soft)]" : "bg-[var(--surface)]"}`}
-          disabled={!vehicleRateAvailable}
-          title={vehicleRateAvailable ? "Taxa por 10 mil veiculos (SENATRAN)" : "Indisponivel sem frota pareada no recorte"}
-          aria-pressed={sortMode === "vehicle_rate"} onClick={() => setSortMode("vehicle_rate")}
-        >
-          Taxa / 10 mil veic.
-        </button>
-        <button className={`rounded-lg px-3 py-1.5 transition-colors hover:bg-[var(--sunken)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${sortMode === "absolute" ? "bg-[var(--brand-soft)]" : "bg-[var(--surface)]"}`} aria-pressed={sortMode === "absolute"} onClick={() => setSortMode("absolute")}>Obitos absolutos</button>
-        <ArrowUpDown className="h-3.5 w-3.5" />
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: "var(--ink-2)" }}>
+        <div className="flex flex-wrap items-center gap-2">
+          <button className={`rounded-lg px-3 py-1.5 transition-colors hover:bg-[var(--sunken)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${sortMode === "rate" ? "bg-[var(--brand-soft)]" : "bg-[var(--surface)]"}`} aria-pressed={sortMode === "rate"} onClick={() => setSortMode("rate")}>Taxa / 100 mil</button>
+          <button
+            className={`rounded-lg px-3 py-1.5 transition-colors hover:bg-[var(--sunken)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] disabled:opacity-40 disabled:hover:bg-[var(--surface)] ${sortMode === "vehicle_rate" ? "bg-[var(--brand-soft)]" : "bg-[var(--surface)]"}`}
+            disabled={!vehicleRateAvailable}
+            title={vehicleRateAvailable ? "Taxa por 10 mil veiculos (SENATRAN)" : "Indisponivel sem frota pareada no recorte"}
+            aria-pressed={sortMode === "vehicle_rate"} onClick={() => setSortMode("vehicle_rate")}
+          >
+            Taxa / 10 mil veic.
+          </button>
+          <button className={`rounded-lg px-3 py-1.5 transition-colors hover:bg-[var(--sunken)] outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] ${sortMode === "absolute" ? "bg-[var(--brand-soft)]" : "bg-[var(--surface)]"}`} aria-pressed={sortMode === "absolute"} onClick={() => setSortMode("absolute")}>Obitos absolutos</button>
+          <ArrowUpDown className="h-3.5 w-3.5" />
+        </div>
+        <BotaoExportarAcademico
+          params={{
+            tipo: "painel_ranking_municipios",
+            dimensao: filters.dimensao,
+            ano: filters.ano,
+            uf: filters.uf,
+            regiao: filters.regiao,
+            tipo_veiculo: filters.tipo_veiculo,
+            municipio: filters.municipio,
+            ordenar_por:
+              sortMode === "rate"
+                ? "taxa_100mil"
+                : sortMode === "vehicle_rate"
+                  ? "taxa_veicular"
+                  : "obitos",
+          }}
+          rotulo="Top 10 PNG (360 DPI)"
+          incluirPdf
+          disabled={loading}
+        />
       </div>
 
-      <div className="overflow-hidden rounded-xl" style={{ backgroundColor: "var(--surface)", border: "1px solid var(--border)" }}>
+      <div className="overflow-x-auto rounded-xl" style={{ backgroundColor: "var(--surface)", border: "1px solid var(--border)" }}>
         {loading ? <div className="p-8 text-center text-sm" style={{ color: "var(--ink-2)" }}>Carregando...</div> : (
           <table className="w-full text-sm">
             <thead style={{ backgroundColor: "var(--sunken)" }}>

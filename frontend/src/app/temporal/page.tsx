@@ -15,6 +15,7 @@ import {
 } from "recharts";
 import ThemedTooltip from "@/components/charts/ThemedTooltip";
 import GraficoMoldura from "@/components/ui/GraficoMoldura";
+import BotaoExportarAcademico from "@/components/ui/BotaoExportarAcademico";
 import Lede from "@/components/ui/Lede";
 import KpiStat from "@/components/ui/KpiStat";
 import BarraDeRecorte from "@/components/ui/BarraDeRecorte";
@@ -48,7 +49,7 @@ const CLASSE_LABEL: Record<string, string> = {
 
 const CLASSE_COLOR: Record<string, string> = {
   evento_unico: "var(--risk-5)",
-  concentrado: "var(--attention)",
+  concentrado: "var(--attention-ink)",
   difuso: "var(--ok)",
 };
 
@@ -403,26 +404,70 @@ function TemporalContent() {
           </div>
 
           {/* Serie mensal */}
-          <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: "var(--ink-2)" }}>
-            <span>Serie mensal:</span>
-            <button
-              type="button"
-              className={CLASSE_MODO_MENSAL}
-              aria-pressed={modoSerieMensal === "obitos"}
-              onClick={() => setModoSerieMensal("obitos")}
-            >
-              Contagem absoluta
-            </button>
-            <button
-              type="button"
-              className={CLASSE_MODO_MENSAL}
-              aria-pressed={modoSerieMensal === "media_diaria"}
-              onClick={() => setModoSerieMensal("media_diaria")}
-            >
-              Media por dia no mes
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs" style={{ color: "var(--ink-2)" }}>
+            <div className="flex flex-wrap items-center gap-2">
+              <span>Serie mensal:</span>
+              <button
+                type="button"
+                className={CLASSE_MODO_MENSAL}
+                aria-pressed={modoSerieMensal === "obitos"}
+                onClick={() => setModoSerieMensal("obitos")}
+              >
+                Contagem absoluta
+              </button>
+              <button
+                type="button"
+                className={CLASSE_MODO_MENSAL}
+                aria-pressed={modoSerieMensal === "media_diaria"}
+                onClick={() => setModoSerieMensal("media_diaria")}
+              >
+                Media por dia no mes
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <BotaoExportarAcademico
+                params={{
+                  tipo: "temporal_combinado",
+                  dimensao: filters.dimensao,
+                  ano: filters.ano,
+                  uf: filters.uf,
+                  regiao: filters.regiao,
+                  tipo_veiculo: filters.tipo_veiculo,
+                  municipio: filters.municipio,
+                }}
+                rotulo="Mensal + Semana (PNG)"
+                incluirPdf
+              />
+              <BotaoExportarAcademico
+                params={{
+                  tipo: "temporal_sazonalidade",
+                  dimensao: filters.dimensao,
+                  ano: filters.ano,
+                  uf: filters.uf,
+                  regiao: filters.regiao,
+                  tipo_veiculo: filters.tipo_veiculo,
+                  municipio: filters.municipio,
+                }}
+                rotulo="Sazonalidade (PNG)"
+                incluirPdf={false}
+              />
+            </div>
           </div>
-          <GraficoMoldura medidaId="serie_mensal_obitos" leitura={leituraSerieMensal} proveniencia={proveniencia}>
+          <GraficoMoldura
+            medidaId="serie_mensal_obitos"
+            leitura={leituraSerieMensal}
+            proveniencia={proveniencia}
+            exportacaoAcademica={{
+              tipo: "temporal_serie_mensal",
+              dimensao: filters.dimensao,
+              ano: filters.ano,
+              uf: filters.uf,
+              regiao: filters.regiao,
+              tipo_veiculo: filters.tipo_veiculo,
+              municipio: filters.municipio,
+              modo_temporal: modoSerieMensal,
+            }}
+          >
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={serieChartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
@@ -464,6 +509,15 @@ function TemporalContent() {
             medidaId="distribuicao_dia_semana"
             termoAjuda="distribuicao_dia_semana"
             proveniencia={proveniencia}
+            exportacaoAcademica={{
+              tipo: "temporal_dia_semana",
+              dimensao: filters.dimensao,
+              ano: filters.ano,
+              uf: filters.uf,
+              regiao: filters.regiao,
+              tipo_veiculo: filters.tipo_veiculo,
+              municipio: filters.municipio,
+            }}
           >
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={diaSemanaChartData}>
@@ -493,13 +547,29 @@ function TemporalContent() {
 
           {/* Outliers */}
           <div className="rounded-xl overflow-hidden" style={{ border: "1px solid var(--border)" }}>
-            <div className="px-4 py-3" style={{ borderBottom: "1px solid var(--border)", backgroundColor: "var(--surface)" }}>
-              <h2 className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
-                Municipios com concentracao temporal (evento unico / concentrado)
-              </h2>
-              <p className="text-xs" style={{ color: "var(--ink-2)" }}>
-                Taxas anuais dominadas por um unico dia ou mes nao descrevem risco viario habitual — ver caso Gaviao/2024
-              </p>
+            <div className="flex flex-wrap items-start justify-between gap-2 px-4 py-3" style={{ borderBottom: "1px solid var(--border)", backgroundColor: "var(--surface)" }}>
+              <div>
+                <h2 className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
+                  Municipios com concentracao temporal (evento unico / concentrado)
+                </h2>
+                <p className="text-xs" style={{ color: "var(--ink-2)" }}>
+                  Taxas anuais dominadas por um unico dia ou mes nao descrevem risco viario habitual — ver caso Gaviao/2024
+                </p>
+              </div>
+              <BotaoExportarAcademico
+                params={{
+                  tipo: "temporal_outliers",
+                  dimensao: filters.dimensao,
+                  ano: filters.ano,
+                  uf: filters.uf,
+                  regiao: filters.regiao,
+                  tipo_veiculo: filters.tipo_veiculo,
+                  municipio: filters.municipio,
+                  min_obitos: 5,
+                }}
+                rotulo="Outliers PNG (360 DPI)"
+                incluirPdf
+              />
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">

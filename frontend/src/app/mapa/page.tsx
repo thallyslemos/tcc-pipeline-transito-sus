@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import FilterBar from "@/components/filters/FilterBar";
 import BarraDeRecorte from "@/components/ui/BarraDeRecorte";
+import BotaoExportarAcademico from "@/components/ui/BotaoExportarAcademico";
 import { fetchMapa, fetchSimAnos, fetchSimMunicipios, fetchSimTipos } from "@/lib/api";
 import { formatNumber } from "@/lib/format";
 import { useRecorte } from "@/lib/url/useRecorte";
@@ -124,33 +125,70 @@ function MapaContent() {
         />
       </div>
       <BarraDeRecorte chips={chipsRecorte} n={total} aoClicarLink={copiarLinkDoRecorte} />
-      <div className="flex items-center gap-2 text-xs">
-        <button
-          type="button"
-          onClick={() => setEscala("total")}
-          aria-pressed={escala === "total"}
-          className={CLASSE_ESCALA}
-        >
-          Obitos absolutos
-        </button>
-        <button
-          type="button"
-          onClick={() => setEscala("relative")}
-          aria-pressed={escala === "relative"}
-          className={CLASSE_ESCALA}
-        >
-          Taxa / 100 mil
-        </button>
-        <button
-          type="button"
-          onClick={() => setEscala("vehicle_rate")}
-          aria-pressed={escala === "vehicle_rate"}
-          disabled={!vehicleRateAvailable}
-          title={vehicleRateAvailable ? "Taxa calculada com frota SENATRAN" : "Taxa indisponivel sem denominador SENATRAN"}
-          className={CLASSE_ESCALA}
-        >
-          Taxa / 10 mil veiculos
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setEscala("total")}
+            aria-pressed={escala === "total"}
+            className={CLASSE_ESCALA}
+          >
+            Obitos absolutos
+          </button>
+          <button
+            type="button"
+            onClick={() => setEscala("relative")}
+            aria-pressed={escala === "relative"}
+            className={CLASSE_ESCALA}
+          >
+            Taxa / 100 mil
+          </button>
+          <button
+            type="button"
+            onClick={() => setEscala("vehicle_rate")}
+            aria-pressed={escala === "vehicle_rate"}
+            disabled={!vehicleRateAvailable}
+            title={vehicleRateAvailable ? "Taxa calculada com frota SENATRAN" : "Taxa indisponivel sem denominador SENATRAN"}
+            className={CLASSE_ESCALA}
+          >
+            Taxa / 10 mil veiculos
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <BotaoExportarAcademico
+            params={{
+              tipo: "mapa_coropletico",
+              dimensao: filters.dimensao,
+              ano: filters.ano,
+              uf: filters.uf,
+              regiao: filters.regiao,
+              tipo_veiculo: filters.tipo_veiculo,
+              escala,
+              modo_cor: "classes_fixas",
+            }}
+            rotulo="Mapa PNG (360 DPI)"
+            incluirPdf
+            incluirSvg
+            disabled={loading}
+          />
+          {escala === "relative" && (
+            <BotaoExportarAcademico
+              params={{
+                tipo: "mapa_coropletico",
+                dimensao: filters.dimensao,
+                ano: filters.ano,
+                uf: filters.uf,
+                regiao: filters.regiao,
+                tipo_veiculo: filters.tipo_veiculo,
+                escala,
+                modo_cor: "linear",
+              }}
+              rotulo="Escala linear (PNG)"
+              incluirPdf={false}
+              disabled={loading}
+            />
+          )}
+        </div>
       </div>
       {!vehicleRateAvailable && (
         <p className="text-xs" style={{ color: "var(--ink-2)" }}>
