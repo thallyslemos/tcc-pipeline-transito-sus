@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="Viametria — Inteligência em Saúde Viária">
+  <g transform="translate(8 8)">
+    <polygon fill="#EDEDEA" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/>
+    <rect fill="#7FA8DA" x="18.5" y="9" width="11" height="2.4" rx="0.7"/>
+    <rect fill="#7FA8DA" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/>
+    <circle fill="#E08C5E" cx="24" cy="22" r="2.4"/>
+  </g>
+  <text x="68" y="35" fill="#EDEDEA" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="28" font-weight="600" letter-spacing="-0.7">Viametria</text>
+  <text x="69" y="51" fill="#A9AEB4" font-family="'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" font-weight="500" letter-spacing="0.9">INTELIGÊNCIA EM SAÚDE VIÁRIA</text>
+</svg>

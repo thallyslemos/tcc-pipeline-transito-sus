@@ -11,6 +11,7 @@ const SRC_DIR = join(__dirname, "..", "..");
 
 const ARQUIVOS_PERMITIDOS = new Set([
   "app/tokens.css",
+  "lib/theme/brandTokens.ts",
   "lib/theme/chart.ts",
   "lib/theme/mapaClasses.ts",
   "lib/exportar/rasterizar.ts",

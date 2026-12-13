@@ -22,8 +22,24 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Acidentes de Transito no SUS",
-  description: "Painel SIM-only para mortalidade por acidentes de transporte terrestre no SUS",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  title: "Viametria · Inteligência em Saúde Viária",
+  description:
+    "Plataforma nacional de análise multidimensional dos efeitos do trânsito na saúde pública com granularidade municipal (SIM/DATASUS · IBGE · SENATRAN).",
+  openGraph: {
+    title: "Viametria · Inteligência em Saúde Viária",
+    description:
+      "Análise multidimensional dos efeitos do trânsito na saúde pública com granularidade municipal, taxas com denominador auditável e recortes citáveis.",
+    siteName: "Viametria",
+    locale: "pt_BR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Viametria · Inteligência em Saúde Viária",
+    description:
+      "Análise multidimensional dos efeitos do trânsito na saúde pública com granularidade municipal e denominadores auditáveis.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

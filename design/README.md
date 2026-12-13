@@ -1,16 +1,18 @@
-# design/ — Design System V01–V89 v2.1
+# design/ — Design System Viametria v2.2
 
-Pacote de design do sistema de vigilância de mortalidade viária.
-Origem: quatro *artboards* gerados no Claude Design, revisados e enxugados.
+Pacote de design e identidade visual da **Viametria — Inteligência em Saúde Viária**
+(análise multidimensional nacional dos efeitos do trânsito na saúde pública · recorte CID-10 V01–V89).
+Origem: quatro *artboards* gerados no Claude Design, revisados e enxugados na v2.1 e expandidos com a marca Viametria na v2.2.
 
 ## O que ler, e em que ordem
 
 | Arquivo | Para quê |
 |---|---|
-| `design-system.html` | **Comece aqui.** Referência visual navegável — paleta, tipografia, componentes, antes/depois. Abre no navegador, funciona offline, tem alternador de tema claro/escuro. |
-| `DESIGN_SYSTEM.md` | A especificação implementável. É o documento que o agente de código deve seguir. |
-| `tokens.css` | Fonte única de verdade de cor, tipografia e geometria. Copiar para o projeto. |
-| `DECISOES.md` | O que foi mantido, corrigido e cortado da proposta original, com o porquê de cada decisão. |
+| `design-system.html` | **Comece aqui.** Referência visual navegável — marca Viametria, paleta, tipografia, componentes e diretrizes. Abre no navegador, funciona offline, tem alternador de tema claro/escuro. |
+| `DESIGN_SYSTEM.md` | A especificação implementável (incluindo §14 — Identidade Visual Viametria). É o documento que o agente de código deve seguir. |
+| `tokens.css` | Fonte única de verdade de cor, tipografia e geometria. Sincronizado com `frontend/src/app/tokens.css`. |
+| `marca/` | Ativos vetoriais SVG oficiais da **Viametria** (símbolo claro/escuro/P&B, lockup horizontal e lockup empilhado) prontos para slides, README e monografia. |
+| `DECISOES.md` | O que foi mantido, corrigido, cortado e evoluído (incluindo a decisão de marca da v2.2). |
 | `validar_paleta.py` | Reproduz os números da paleta: converte OKLCH em sRGB, mede contraste WCAG e a distância entre tokens. `python3 validar_paleta.py`. |
 
 ## Sobre a proposta original

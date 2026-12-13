@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
+import { BRAND_NAME, ViametriaMark } from "@/components/brand/ViametriaLogo";
 import type { TermoAjuda } from "@/content/ajuda";
 import { medidas, type MedidaId } from "@/content/medidas";
 import { metodo } from "@/content/metodo";
@@ -163,9 +164,18 @@ export default function GraficoMoldura({
       )}
 
       {proveniencia && (
-        <p className="num mt-2 text-[11px]" style={{ color: "var(--ink-3)" }}>
-          {proveniencia}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="num text-[11px]" style={{ color: "var(--ink-3)" }}>
+            {proveniencia}
+          </p>
+          <span
+            className="num inline-flex items-center gap-1.5 text-[11px] font-medium"
+            style={{ color: "var(--ink-3)" }}
+          >
+            <ViametriaMark size={14} decorative />
+            {BRAND_NAME}
+          </span>
+        </div>
       )}
     </div>
   );

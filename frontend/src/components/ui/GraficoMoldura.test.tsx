@@ -94,6 +94,7 @@ describe("GraficoMoldura", () => {
       </GraficoMoldura>
     );
     expect(screen.getByText("SIM/DATASUS · BA · extração 2026-08-20")).toBeInTheDocument();
+    expect(screen.getByText("Viametria")).toBeInTheDocument();
     expect(screen.getByText("legenda customizada")).toBeInTheDocument();
   });
 });

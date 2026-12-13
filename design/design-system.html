@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>V01–V89 · Design System v2.1</title>
+<title>Viametria · Design System v2.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -72,8 +72,16 @@ button.tgl{margin-left:auto;border:1px solid var(--border);background:var(--surf
 <body>
 
 <div class="topbar">
-  <span class="mono" style="font-size:13px;font-weight:600">V01–V89</span>
-  <a href="#principios">Princípios</a><a href="#tipografia">Tipografia</a><a href="#cor">Cor</a>
+  <span style="display:inline-flex;align-items:center;gap:8px">
+    <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true">
+      <polygon fill="var(--ink)" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/>
+      <rect fill="var(--brand)" x="18.5" y="9" width="11" height="2.4" rx="0.7"/>
+      <rect fill="var(--brand)" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/>
+      <circle fill="var(--risk-5)" cx="24" cy="22" r="2.4"/>
+    </svg>
+    <span style="font-size:14px;font-weight:600;letter-spacing:-.025em">Viametria</span>
+  </span>
+  <a href="#marca">Marca</a><a href="#principios">Princípios</a><a href="#tipografia">Tipografia</a><a href="#cor">Cor</a>
   <a href="#componentes">Componentes</a><a href="#texto">Texto</a><a href="#qualidade">Qualidade</a><a href="#nao">Não fazer</a>
   <button class="tgl" onclick="document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark'">alternar tema</button>
 </div>
@@ -81,10 +89,76 @@ button.tgl{margin-left:auto;border:1px solid var(--border);background:var(--surf
 <div class="wrap">
 
 <header style="border-bottom:2px solid var(--ink);padding-bottom:24px">
-  <p class="lbl">Design System · v2.1 adaptado · Mortalidade viária no SUS · Bahia</p>
+  <p class="lbl">Viametria · Design System v2.2 · Inteligência em Saúde Viária · Brasil (CID-10 V01–V89)</p>
   <h1 style="max-width:22ch">Um instrumento de vigilância, não um dashboard</h1>
-  <p class="muted" style="margin-top:14px;max-width:74ch">Versão enxugada da proposta gerada no Claude Design: paleta recalculada para eliminar três colisões entre cor de dado e cor de interface, tipografia reduzida a duas famílias e escopo cortado ao que muda a leitura do número. A especificação implementável está em <code>DESIGN_SYSTEM.md</code>; as decisões e o que foi descartado, em <code>DECISOES.md</code>.</p>
+  <p class="muted" style="margin-top:14px;max-width:74ch">Identidade visual <strong>Viametria</strong> integrada à especificação do sistema de vigilância nacional: paleta recalculada para eliminar colisões entre cor de dado e cor de interface, tipografia em duas famílias (<code>IBM Plex Sans</code> e <code>IBM Plex Mono</code>) e foco em leitura auditável. A especificação está em <code>DESIGN_SYSTEM.md</code>; as decisões, em <code>DECISOES.md</code>; os vetores oficiais, em <code>marca/</code>.</p>
 </header>
+
+<!-- ============ MARCA VIAMETRIA ============ -->
+<section id="marca">
+  <p class="lbl">00 · Identidade Visual · Viametria (V1 · T1 · D3 · --risk-5)</p>
+  <p class="muted" style="margin:8px 0 16px;max-width:78ch">O símbolo <strong>V1</strong> funde duas pistas convergentes em <code>V</code> (<code>--ink</code>), uma régua graduada central de dois níveis (<code>--brand</code>) e um ponto focal circular (<code>--risk-5</code>, única exceção delimitada da regra de cor para simbolizar o dado medido no centro do instrumento). Todo o conjunto consome os tokens de <code>tokens.css</code> e reduz com nitidez até <code>16px</code> e impressão P&amp;B.</p>
+  <div class="grid2">
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px">
+      <p class="lbl">Lockup principal (horizontal · T1 + D3)</p>
+      <div style="background:var(--canvas);border:1px solid var(--border);border-radius:var(--radius-sm);padding:28px 20px;display:flex;align-items:center;justify-content:center;gap:16px">
+        <svg width="56" height="56" viewBox="0 0 48 48" role="img" aria-label="Símbolo Viametria">
+          <polygon fill="var(--ink)" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/>
+          <rect fill="var(--brand)" x="18.5" y="9" width="11" height="2.4" rx="0.7"/>
+          <rect fill="var(--brand)" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/>
+          <circle fill="var(--risk-5)" cx="24" cy="22" r="2.4"/>
+        </svg>
+        <div style="line-height:1.15">
+          <div style="font-size:28px;font-weight:600;letter-spacing:-.025em">Viametria</div>
+          <div class="mono" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:4px">Inteligência em Saúde Viária</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:12px">
+        <span class="mono small" style="color:var(--ink-3)">Escalas mínimas</span>
+        <span style="display:inline-flex;align-items:center;gap:14px">
+          <span class="mono small" style="display:inline-flex;align-items:center;gap:5px;color:var(--ink-3)">
+            <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true"><polygon fill="var(--ink)" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/><rect fill="var(--brand)" x="18.5" y="9" width="11" height="2.4" rx="0.7"/><rect fill="var(--brand)" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/><circle fill="var(--risk-5)" cx="24" cy="22" r="2.4"/></svg>32
+          </span>
+          <span class="mono small" style="display:inline-flex;align-items:center;gap:5px;color:var(--ink-3)">
+            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><polygon fill="var(--ink)" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/><rect fill="var(--brand)" x="18.5" y="9" width="11" height="2.4" rx="0.7"/><rect fill="var(--brand)" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/><circle fill="var(--risk-5)" cx="24" cy="22" r="2.4"/></svg>20
+          </span>
+          <span class="mono small" style="display:inline-flex;align-items:center;gap:5px;color:var(--ink-3)">
+            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><polygon fill="var(--ink)" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/><rect fill="var(--brand)" x="18.5" y="9" width="11" height="2.4" rx="0.7"/><rect fill="var(--brand)" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/><circle fill="var(--risk-5)" cx="24" cy="22" r="2.4"/></svg>16
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+      <p class="lbl">Empilhado (capa) · Monocromático (impressão P&amp;B)</p>
+      <div class="grid2" style="gap:12px">
+        <div style="background:var(--canvas);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">
+          <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+            <polygon fill="var(--ink)" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/>
+            <rect fill="var(--brand)" x="18.5" y="9" width="11" height="2.4" rx="0.7"/>
+            <rect fill="var(--brand)" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/>
+            <circle fill="var(--risk-5)" cx="24" cy="22" r="2.4"/>
+          </svg>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-.025em">Viametria</div>
+          <div class="mono" style="font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2)">Inteligência em Saúde Viária</div>
+        </div>
+        <div style="background:#FFFFFF;color:#111111;border:1px solid #CCCCCC;border-radius:var(--radius-sm);padding:20px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px">
+          <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true">
+            <polygon fill="#111111" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/>
+            <rect fill="#111111" x="18.5" y="9" width="11" height="2.4" rx="0.7"/>
+            <rect fill="#111111" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/>
+            <circle fill="#111111" cx="24" cy="22" r="2.4"/>
+          </svg>
+          <div style="font-size:17px;font-weight:600;letter-spacing:-.025em;color:#111111">Viametria</div>
+          <div class="mono" style="font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#444444">Monocromático · P&amp;B</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:12px;font-size:13px;color:var(--ink-2)">
+        Palavra única (<strong>Viametria</strong>) em textos, URLs e citações. Ativos vetoriais em <code>design/marca/</code> e componente em <code>src/components/brand/ViametriaLogo.tsx</code>.
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ PRINCIPIOS ============ -->
 <section id="principios">
@@ -457,7 +531,7 @@ button.tgl{margin-left:auto;border:1px solid var(--border);background:var(--surf
 </section>
 
 <footer style="margin-top:64px;padding-top:22px;border-top:1px solid var(--border)">
-  <p class="mono small" style="color:var(--ink-3)">V01–V89 Design System v2.1 · adaptado da proposta gerada no Claude Design · tokens em tokens.css · especificação em DESIGN_SYSTEM.md · decisões em DECISOES.md</p>
+  <p class="mono small" style="color:var(--ink-3)">Viametria · Design System v2.2 · tokens em tokens.css · especificação em DESIGN_SYSTEM.md · ativos da marca em marca/ · decisões em DECISOES.md</p>
 </footer>
 
 </div>

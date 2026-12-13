@@ -4,7 +4,7 @@ import SobreContent from "./SobreContent";
 // Server Component so pra declarar o titulo da aba — o resto da tela e
 // client (fetch de indicadores ao vivo), ver SobreContent.tsx.
 export const metadata: Metadata = {
-  title: "Sobre o projeto · Trânsito no SUS",
+  title: "Sobre o projeto · Viametria",
 };
 
 export default function SobrePage() {

@@ -18,6 +18,7 @@ import {
   Info,
 } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
+import ViametriaLogo from "@/components/brand/ViametriaLogo";
 import { hrefComRecorteParaRota } from "@/lib/url/recorte";
 import { useRecorteParaNavegacao } from "@/lib/url/useRecorte";
 
@@ -116,25 +117,10 @@ export default function Sidebar({ open, onClose }: Props) {
         }}
       >
         <div
-          className="flex h-16 items-center justify-between px-5"
+          className="flex h-16 items-center justify-between gap-2 px-4"
           style={{ borderBottom: "1px solid var(--border)" }}
         >
-          <div className="flex items-center gap-2.5">
-            <div
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold"
-              style={{ backgroundColor: "var(--brand)", color: "var(--canvas)" }}
-            >
-              SUS
-            </div>
-            <div className="leading-tight">
-              <p className="text-sm font-semibold" style={{ color: "var(--ink)" }}>
-                Trânsito no SUS
-              </p>
-              <p className="text-[11px]" style={{ color: "var(--ink-2)" }}>
-                Pipeline Analítico
-              </p>
-            </div>
-          </div>
+          <ViametriaLogo variante="sidebar" />
           <button
             type="button"
             aria-label="Fechar menu"

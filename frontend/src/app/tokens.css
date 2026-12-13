@@ -1,8 +1,9 @@
 /* =============================================================================
-   V01–V89 · Design System v2.1
-   Fonte única de verdade de cor, tipografia e geometria.
+   Viametria · Design System v2.2 (Inteligência em Saúde Viária · CID-10 V01–V89)
+   Fonte única de verdade de cor, tipografia, geometria e marca.
    Origem: design/tokens.css (revisado pelo usuário a partir de proposta
-   gerada no Claude Design). Ver design/DESIGN_SYSTEM.md e design/DECISOES.md.
+   gerada no Claude Design e expandido com a identidade Viametria na v2.2).
+   Ver design/DESIGN_SYSTEM.md e design/DECISOES.md.
 
    REGRA DE OURO
    Dado preenche. Interface traça.
@@ -10,10 +11,15 @@
    PREENCHIMENTO de área — barra, fatia, feição de mapa, célula de heatmap.
    Uma cor de interface (marca, foco, estados) só aparece como TRAÇO, PONTO,
    ÍCONE ou TEXTO. Nenhuma cor cruza a fronteira.
+   Exceção delimitada de marca (§14): no símbolo vetorial da Viametria (V1),
+   --risk-5 colore apenas o ponto focal circular central (r = 2,4 no viewBox 48).
 
    Nenhum hexadecimal deve existir fora deste arquivo e de src/lib/theme/
-   (chart.ts, mapaClasses.ts) — exceto onde o proprio ambiente de renderizacao
-   nao resolve var() (Fase 11, auditoria final):
+   (brandTokens.ts, chart.ts, mapaClasses.ts) — exceto onde o proprio ambiente
+   de renderizacao nao resolve var() (Fase 11, auditoria final):
+   - lib/theme/brandTokens.ts: paleta clara espelhada para `next/og` (Satori)
+     gerar `opengraph-image` / `twitter-image` sem cascade CSS (validada por
+     teste contra este arquivo).
    - components/map/FluxoMapView.tsx: paint expressions do MapLibre GL JS e
      popup/tooltip html injetado como string crua (mesmo motivo de
      mapaClasses.ts — WebGL nao le custom property).
