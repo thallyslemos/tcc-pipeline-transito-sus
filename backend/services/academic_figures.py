@@ -223,7 +223,7 @@ def _build_painel_sintese(
     mun_plural = "município" if n_mun == 1 else "municípios"
     subtitle = f"{scope} | {fmt_br(total)} óbitos | {fmt_br(n_mun)} {mun_plural} com registro"
     footer = (
-        "Fonte: SIM/DATASUS (CID-10 V01\u2013V89), mesma API do sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS, CID-10 V01\u2013V89).\n"
         "Contagens por município e data do óbito; não representam o local ou a data do sinistro."
     )
     if total == 0:
@@ -361,7 +361,7 @@ def _build_painel_serie_mensal(summary: dict[str, Any], filters: dict[str, Any])
     main = "Série mensal de óbitos por acidentes de transporte terrestre"
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} óbitos"
     footer = (
-        "Fonte: SIM/DATASUS (CID-10 V01\u2013V89), mesma API do sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS, CID-10 V01\u2013V89).\n"
         "Competência baseada na data do óbito (DTOBITO), não na data do sinistro."
     )
     if not meses:
@@ -423,7 +423,7 @@ def _build_painel_evolucao_anual(summary: dict[str, Any], filters: dict[str, Any
     main = "Evolução anual dos óbitos por acidentes de transporte terrestre"
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} óbitos"
     footer = (
-        "Fonte: SIM/DATASUS (CID-10 V01\u2013V89), mesma API do sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS, CID-10 V01\u2013V89).\n"
         "Contagens absolutas anuais consolidadas por município e data do óbito."
     )
     if len(anos) < 2:
@@ -481,7 +481,7 @@ def _build_horizontal_distribution(
     fig = _new_figure((8.8, min(h, 8.2)))
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} óbitos"
     footer = (
-        "Fonte: SIM/DATASUS (CID-10 V01\u2013V89), mesma API do sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS, CID-10 V01\u2013V89).\n"
         "Contagens absolutas por município e data do óbito."
     )
     if not rows:
@@ -528,7 +528,7 @@ def _build_painel_sexo(summary: dict[str, Any], filters: dict[str, Any]) -> Figu
     main = "Distribuição de óbitos por sexo registrado"
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} óbitos"
     footer = (
-        "Fonte: SIM/DATASUS (CID-10 V01\u2013V89), mesma API do sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS, CID-10 V01\u2013V89).\n"
         "Inclui categoria Ignorado quando presente na declaração de óbito."
     )
     if not rows:
@@ -626,7 +626,7 @@ def _build_municipio_serie(detail: dict[str, Any], filters: dict[str, Any]) -> F
     main = f"{mun} ({uf}) — {ano}" if ano else f"{mun} ({uf}) — 2010\u20132024"
     subtitle = f"Óbitos por município de {dim} e denominadores do mesmo recorte"
     footer = (
-        "Fonte: SIM/DATASUS; população IBGE; frota SENATRAN (dezembro do mesmo ano).\n"
+        "Fonte: Viametria (SIM/DATASUS; população IBGE; frota SENATRAN dez./mesmo ano).\n"
         "Taxas calculadas apenas quando há denominador pareado; não medem exposição individual."
     )
 
@@ -712,7 +712,7 @@ def _build_temporal_serie_mensal(
         f"{_describe_scope(filters)} | {fmt_br(int(serie.get('total_obitos') or 0))} registros"
     )
     footer = (
-        "Fonte: SIM/DATASUS, mesma API do sistema (filtros científicos da Silver contratual).\n"
+        "Fonte: Viametria (SIM/DATASUS, filtros científicos da Silver contratual).\n"
         "Média diária = óbitos no mês ÷ dias civis do mês. Data registrada refere-se ao óbito."
     )
     if not pts:
@@ -783,7 +783,7 @@ def _build_temporal_dia_semana(dia_semana: dict[str, Any], filters: dict[str, An
     main = "Média diária de óbitos por dia da semana"
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} registros"
     footer = (
-        "Fonte: SIM/DATASUS, mesma API do sistema; filtros científicos da Silver contratual.\n"
+        "Fonte: Viametria (SIM/DATASUS; filtros científicos da Silver contratual).\n"
         "Média diária = óbitos ÷ número real de ocorrências de cada dia no calendário do período."
     )
     if not dist or total == 0:
@@ -835,7 +835,7 @@ def _build_temporal_combinado(
     main = "Distribuição temporal dos óbitos por acidentes de trânsito"
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} registros"
     footer = (
-        "Fonte: SIM/DATASUS, mesma API do sistema; filtros científicos da Silver contratual.\n"
+        "Fonte: Viametria (SIM/DATASUS; filtros científicos da Silver contratual).\n"
         "Média diária = óbitos ÷ número real de cada dia da semana no calendário do período.\n"
         "A data registrada é a do óbito, que pode diferir da data do sinistro."
     )
@@ -914,7 +914,7 @@ def _build_temporal_sazonalidade(serie: dict[str, Any], filters: dict[str, Any])
     main = "Sazonalidade mensal: contagem bruta vs. média diária ajustada"
     subtitle = f"{_describe_scope(filters)} | {fmt_br(total)} óbitos"
     footer = (
-        "Fonte: SIM/DATASUS, mesma API do sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS).\n"
         "Média diária divide o somatório de cada mês civil pelo total real de dias do calendário "
         "no recorte (corrige meses de 28/29/30/31 dias)."
     )
@@ -974,7 +974,7 @@ def _build_temporal_outliers(outliers: dict[str, Any], filters: dict[str, Any]) 
     main = "Municípios com concentração temporal de óbitos"
     subtitle = f"{_describe_scope(filters)} | até 10 casos | mínimo de {min_ob} óbitos no ano"
     footer = (
-        "Fonte: SIM/DATASUS, mesma API do sistema. "
+        "Fonte: Viametria (SIM/DATASUS). "
         "Ordenação por concentração diária e total anual.\n"
         "Regra automática 'evento_unico': ≥ 50% dos óbitos no mesmo dia; "
         "não comprova um único sinistro.\n"
@@ -1148,7 +1148,7 @@ def _build_mapa_coropletico(
         )
 
     footer = (
-        "Fonte: SIM/DATASUS, população IBGE e malha municipal IBGE usada pelo sistema.\n"
+        "Fonte: Viametria (SIM/DATASUS, população e malha municipal IBGE).\n"
         "Projeção SIRGAS 2000 / Brazil Polyconic (EPSG:5880). "
         "Sem registro ≠ taxa conhecida igual a zero."
     )
@@ -1331,7 +1331,7 @@ def _build_fluxos_mapa(
     )
     subtitle = f"{periodo} | {fmt_br(total)} óbitos | {fmt_br(prop_fora, 1)}% em outros municípios"
     footer = (
-        "Fonte: SIM/DATASUS; geometrias IBGE da mesma API do sistema. Projeção EPSG:5880.\n"
+        "Fonte: Viametria (SIM/DATASUS e geometrias IBGE). Projeção EPSG:5880.\n"
         "Setas conectam residência e ocorrência do óbito; "
         "não representam rotas ou transferências.\n"
         "Largura das setas proporcional à raiz quadrada da contagem; valores exatos no painel (b)."
@@ -1581,7 +1581,7 @@ def _build_catalogo_metadados(catalog: dict[str, Any]) -> Figure:
     subtitle = f"Versão publicada: {version}"
     now_str = datetime.now().strftime("%d/%m/%Y")
     footer = (
-        "Fonte: catálogo de metadados publicado pelo sistema; estados declarados pelo catálogo.\n"
+        "Fonte: Viametria — catálogo de metadados publicado; estados declarados pelo catálogo.\n"
         f"Contagens incluem todas as causas na Silver. Hashes abreviados. Consultado em {now_str}."
     )
     if not datasets:
@@ -1649,7 +1649,7 @@ def _build_preliminares_comparacao(
     total_prelim = fmt_br(int(summary_prelim.get("total_obitos") or 0))
     subtitle = f"{_describe_scope(filters)} | {total_prelim} registros preliminares"
     footer = (
-        "Fonte: SIM preliminar (sujeito a revisão) vs. SIM consolidado (2024).\n"
+        "Fonte: Viametria — SIM preliminar (sujeito a revisão) vs. SIM consolidado (2024).\n"
         "A completude estimada é um sinal de maturidade da base, nunca um fator de correção."
     )
 
