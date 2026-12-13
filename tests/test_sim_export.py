@@ -354,6 +354,7 @@ def test_export_router_real_data_figures():
     client = TestClient(app)
     for query in [
         "tipo=painel_sintese&uf=BA&ano=2024&formato=png",
+        "tipo=painel_sintese&uf=BA&ano=2024&municipio=2933307&formato=png",
         "tipo=mapa_coropletico&uf=BA&ano=2024&escala=relative&modo_cor=classes_fixas&formato=png",
         "tipo=mapa_coropletico&uf=BA&ano=2024&escala=relative&modo_cor=linear&formato=png",
         "tipo=municipio_serie&municipio=293330&ano=2024&formato=png",
@@ -361,7 +362,14 @@ def test_export_router_real_data_figures():
         "tipo=temporal_sazonalidade&uf=BA&formato=png",
         "tipo=temporal_outliers&regiao=Nordeste&min_obitos=5&formato=png",
         "tipo=fluxos_mapa&municipio=291125&direcao=origens&ano=2024&formato=png",
+        "tipo=fluxos_mapa&municipio=2933307&direcao=origens&ano=2024&formato=png",
     ]:
         res = client.get(f"/api/sim/export/figure?{query}")
         assert res.status_code == 200, f"Falha em {query}: {res.text}"
         _assert_valid_png(res.content, expected_dpi=360)
+
+    # Regressão: busca de 7 dígitos em /api/sim/municipios deve encontrar o município.
+    res_mun = client.get("/api/sim/municipios?dimensao=ocorrencia&uf=BA&ano=2024&search=2933307")
+    assert res_mun.status_code == 200
+    assert res_mun.json()["total"] == 1
+    assert res_mun.json()["municipios"][0]["taxa_obitos_100mil"] is not None

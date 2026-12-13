@@ -16,6 +16,7 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 from starlette.concurrency import run_in_threadpool
 
+from ..database import get_connection
 from ..services import academic_figures as af
 from . import sim_only, sim_prelim, sim_temporal
 
@@ -180,6 +181,28 @@ async def listar_tipos_exportacao() -> dict:
     }
 
 
+def _resolve_municipio_label(municipio: str | None) -> str | None:
+    """Resolve código IBGE (6 ou 7 dígitos) ou nome para 'Município (UF)'."""
+    if not municipio:
+        return None
+    cleaned = municipio.strip()
+    if not cleaned:
+        return None
+    labels = sim_only._municipio_labels(get_connection())
+    digits = "".join(c for c in cleaned if c.isdigit())
+    if len(digits) >= 6:
+        info = labels.get(digits[:6])
+        if info and info.get("municipio"):
+            uf = info.get("uf", "")
+            return f"{info['municipio']} ({uf})" if uf else info["municipio"]
+    lowered = cleaned.lower()
+    for info in labels.values():
+        if str(info.get("municipio", "")).lower() == lowered:
+            uf = info.get("uf", "")
+            return f"{info['municipio']} ({uf})" if uf else info["municipio"]
+    return cleaned
+
+
 @router.get("/figure")
 async def exportar_figura_academica(
     tipo: FigureType = Query(..., description="Identificador da figura acadêmica"),
@@ -202,6 +225,7 @@ async def exportar_figura_academica(
     ordenar_por: Literal["obitos", "taxa_100mil", "taxa_veicular"] = Query("obitos"),
 ) -> Response:
     """Renderiza e retorna uma figura acadêmica em Matplotlib para o recorte solicitado."""
+    municipio_nome = _resolve_municipio_label(municipio)
     filters = {
         "dimensao": dimensao,
         "ano": ano,
@@ -211,6 +235,7 @@ async def exportar_figura_academica(
         "regiao": regiao,
         "tipo_veiculo": tipo_veiculo,
         "municipio": municipio,
+        "municipio_nome": municipio_nome,
     }
 
     payload: bytes

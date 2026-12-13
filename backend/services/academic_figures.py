@@ -212,10 +212,16 @@ def _build_painel_sintese(
     total = int(summary.get("total_obitos") or 0)
     n_mun = int(summary.get("municipios") or 0)
     scope = _describe_scope(filters)
+    mun_nome = filters.get("municipio_nome")
     title_main = "Síntese da mortalidade por acidentes de transporte terrestre"
-    if filters.get("tipo_veiculo"):
+    if filters.get("tipo_veiculo") and mun_nome:
+        title_main = f"Mortalidade ({filters['tipo_veiculo']}) — {mun_nome}"
+    elif filters.get("tipo_veiculo"):
         title_main = f"Mortalidade ({filters['tipo_veiculo']}) por acidentes de trânsito"
-    subtitle = f"{scope} | {fmt_br(total)} óbitos | {fmt_br(n_mun)} municípios com registro"
+    elif mun_nome:
+        title_main = f"Síntese da mortalidade no trânsito — {mun_nome}"
+    mun_plural = "município" if n_mun == 1 else "municípios"
+    subtitle = f"{scope} | {fmt_br(total)} óbitos | {fmt_br(n_mun)} {mun_plural} com registro"
     footer = (
         "Fonte: SIM/DATASUS (CID-10 V01\u2013V89), mesma API do sistema.\n"
         "Contagens por município e data do óbito; não representam o local ou a data do sinistro."
@@ -306,23 +312,43 @@ def _build_painel_sintese(
     ax.set_title("(c) Sexo registrado", loc="left", pad=12)
     _style_axis(ax, "y")
 
-    # (d) Cinco maiores contagens municipais
+    # (d) Cinco maiores contagens (ou Tipo de vítima quando filtrado para 1 município)
     ax = axs[1, 1]
-    top5 = sorted(top_municipios, key=lambda r: int(r.get("obitos", 0)), reverse=True)[:5]
-    if top5:
-        vals = [int(r.get("obitos", 0)) for r in top5]
-        labels = [textwrap.fill(f"{r.get('municipio', '')} ({r.get('uf', '')})", 18) for r in top5]
-        y = np.arange(len(vals))
-        ax.barh(y, vals, color=BLUE, height=0.6)
-        ax.set_yticks(y, labels)
-        ax.invert_yaxis()
-        mx = max(vals) if vals else 1
-        ax.set_xlim(0, mx * 1.26)
-        for i, v in enumerate(vals):
-            ax.text(v + mx * 0.02, i, fmt_br(v), va="center", fontsize=9.5)
-    ax.set_xlabel("Óbitos")
-    ax.set_title("(d) Cinco maiores contagens", loc="left", pad=12)
-    _style_axis(ax, "x")
+    single_mun = bool(mun_nome) or n_mun <= 1
+    if single_mun:
+        veics = list(summary.get("obitos_por_tipo_veiculo") or [])[:6]
+        if veics:
+            vals = [int(r.get("total", 0)) for r in veics]
+            labels = [textwrap.fill(str(r.get("tipo_veiculo", "N/D")), 18) for r in veics]
+            y = np.arange(len(vals))
+            ax.barh(y, vals, color=BLUE, height=0.6)
+            ax.set_yticks(y, labels)
+            ax.invert_yaxis()
+            mx = max(vals) if vals else 1
+            ax.set_xlim(0, mx * 1.28)
+            for i, v in enumerate(vals):
+                ax.text(v + mx * 0.02, i, fmt_br(v), va="center", fontsize=9.5)
+        ax.set_xlabel("Óbitos")
+        ax.set_title("(d) Tipo de vítima (modal)", loc="left", pad=12)
+        _style_axis(ax, "x")
+    else:
+        top5 = sorted(top_municipios, key=lambda r: int(r.get("obitos", 0)), reverse=True)[:5]
+        if top5:
+            vals = [int(r.get("obitos", 0)) for r in top5]
+            labels = [
+                textwrap.fill(f"{r.get('municipio', '')} ({r.get('uf', '')})", 18) for r in top5
+            ]
+            y = np.arange(len(vals))
+            ax.barh(y, vals, color=BLUE, height=0.6)
+            ax.set_yticks(y, labels)
+            ax.invert_yaxis()
+            mx = max(vals) if vals else 1
+            ax.set_xlim(0, mx * 1.26)
+            for i, v in enumerate(vals):
+                ax.text(v + mx * 0.02, i, fmt_br(v), va="center", fontsize=9.5)
+        ax.set_xlabel("Óbitos")
+        ax.set_title("(d) Cinco maiores contagens", loc="left", pad=12)
+        _style_axis(ax, "x")
 
     _draw_source(fig, footer)
     return fig
@@ -1322,26 +1348,57 @@ def _build_fluxos_mapa(
     _draw_header(fig, main, subtitle)
 
     target_feats = [pf for pf in projected if pf.properties.get("is_alvo")]
-    flow_feats = [
+    all_flow_feats = [
         pf for pf in projected if pf.properties.get("has_flow") and not pf.properties.get("is_alvo")
     ]
+
+    # Separa fluxos regionais dos extra-regionais muito distantes, evitando que
+    # 1 registro em outra região (ex.: SP/GO) colapse o zoom do mapa regional.
+    in_frame_flows: list[ProjectedFeature] = list(all_flow_feats)
+    omitted_flows: list[ProjectedFeature] = []
+    if target_feats and all_flow_feats:
+        tx, ty = target_feats[0].rep_point
+        dists = [math.hypot(pf.rep_point[0] - tx, pf.rep_point[1] - ty) for pf in all_flow_feats]
+        if len(dists) >= 4:
+            q75 = float(np.percentile(dists, 75))
+            regional_radius = max(220_000.0, min(480_000.0, q75 * 2.3))
+            in_frame_flows = [
+                pf for pf, d in zip(all_flow_feats, dists, strict=False) if d <= regional_radius
+            ]
+            omitted_flows = [
+                pf for pf, d in zip(all_flow_feats, dists, strict=False) if d > regional_radius
+            ]
+            if not in_frame_flows:
+                in_frame_flows = list(all_flow_feats)
+                omitted_flows = []
+
+    if omitted_flows:
+        ufs_omit = sorted(
+            {str(pf.properties.get("uf", "")) for pf in omitted_flows if pf.properties.get("uf")}
+        )
+        ufs_txt = f" ({', '.join(ufs_omit)})" if ufs_omit else ""
+        footer = (
+            footer
+            + f"\nNota espacial: {len(omitted_flows)} município(s) extra-regional(is){ufs_txt} "
+            + "fora da janela do mapa para preservar legibilidade regional."
+        )
 
     ax_map.add_collection(
         PatchCollection(
             [PathPatch(pf.path) for pf in projected],
             facecolor="#F5F5F5",
-            edgecolor="#D0D0D0",
-            linewidth=0.3,
+            edgecolor="#D8D8D8",
+            linewidth=0.28,
             zorder=1,
         )
     )
-    if flow_feats:
+    if in_frame_flows:
         ax_map.add_collection(
             PatchCollection(
-                [PathPatch(pf.path) for pf in flow_feats],
-                facecolor="#BDD5F0",
+                [PathPatch(pf.path) for pf in in_frame_flows],
+                facecolor="#C7DCF5",
                 edgecolor=BLUE,
-                linewidth=0.7,
+                linewidth=0.65,
                 zorder=2,
             )
         )
@@ -1351,66 +1408,130 @@ def _build_fluxos_mapa(
                 [PathPatch(pf.path) for pf in target_feats],
                 facecolor=ORANGE,
                 edgecolor="#A64520",
-                linewidth=0.9,
+                linewidth=0.95,
                 zorder=3,
             )
         )
 
+    # Enquadramento focado no alvo + fluxos regionais com margens laterais para rótulos.
+    sel = [*target_feats, *in_frame_flows] if (target_feats or in_frame_flows) else projected
+    xmin, ymin, xmax, ymax = _collection_bounds(sel)
+    raw_dx = max(40_000.0, xmax - xmin)
+    dy = max(40_000.0, ymax - ymin)
+    # Garante folga horizontal mínima em corredores norte-sul (ex.: caso Gavião).
+    dx = max(raw_dx, dy * 0.68)
+    cx_mid = 0.5 * (xmin + xmax)
+    padded_bounds = (
+        cx_mid - 1.06 * dx,
+        ymin - 0.25 * dy,
+        cx_mid + 1.12 * dx,
+        ymax + 0.25 * dy,
+    )
+    bx0, by0, bx1, by1 = padded_bounds
+    bdx = bx1 - bx0
+    bdy = by1 - by0
+
     if target_feats:
         tx, ty = target_feats[0].rep_point
-        top_flow_feats = sorted(
-            flow_feats, key=lambda pf: int(pf.properties.get("obitos", 0)), reverse=True
+        ordered_flows = sorted(
+            in_frame_flows,
+            key=lambda pf: int(pf.properties.get("obitos", 0)),
+            reverse=True,
         )
-        for idx, pf in enumerate(top_flow_feats[:12]):
+        # Setas para TODOS os municípios conectados visíveis na janela regional.
+        for idx, pf in enumerate(ordered_flows):
             ox, oy = pf.rep_point
             ob = max(1, int(pf.properties.get("obitos", 1)))
             start, end = ((ox, oy), (tx, ty)) if direcao == "origens" else ((tx, ty), (ox, oy))
+            rad = -0.18 if idx % 2 == 0 else 0.18
             ax_map.annotate(
                 "",
                 xy=end,
                 xytext=start,
                 arrowprops={
                     "arrowstyle": "-|>",
-                    "connectionstyle": "arc3,rad=-0.13",
+                    "connectionstyle": f"arc3,rad={rad}",
                     "color": BLUE,
-                    "lw": 1.1 + math.sqrt(ob) * 0.45,
-                    "alpha": 0.82,
+                    "lw": 1.0 + math.sqrt(ob) * 0.42,
+                    "alpha": 0.85,
+                    "shrinkA": 2,
+                    "shrinkB": 5,
+                    "mutation_scale": 10,
                 },
                 zorder=5,
             )
-            ax_map.scatter([ox], [oy], s=18, color=BLUE, zorder=6)
-            if idx < 5:
-                dy_off = 8 if idx % 2 == 0 else -14
+            ax_map.scatter([ox], [oy], s=18, color=BLUE, edgecolor="white", lw=0.4, zorder=6)
+
+        ax_map.scatter([tx], [ty], s=56, color=ORANGE, edgecolor="white", lw=0.8, zorder=7)
+
+        # Rótulos externos anticolisão (esquerda/direita) com linhas-guia sutis.
+        top_labels = ordered_flows[:6]
+        left_items: list[tuple[float, float, str, bool]] = []
+        right_items: list[tuple[float, float, str, bool]] = []
+        for pf in top_labels:
+            ox, oy = pf.rep_point
+            nome = str(pf.properties.get("municipio", ""))
+            uf_p = str(pf.properties.get("uf", ""))
+            rot = f"{nome} ({uf_p})" if uf_p and uf_p != alvo_uf else nome
+            if ox < tx:
+                left_items.append((ox, oy, rot, False))
+            else:
+                right_items.append((ox, oy, rot, False))
+
+        alvo_rot = f"{alvo_nome}\n({'local do óbito' if direcao == 'origens' else 'residência'})"
+        if len(right_items) <= len(left_items):
+            right_items.append((tx, ty, alvo_rot, True))
+        else:
+            left_items.append((tx, ty, alvo_rot, True))
+
+        def _place_column(
+            items: list[tuple[float, float, str, bool]],
+            label_x: float,
+            ha: str,
+            y_top_margin: float,
+        ) -> None:
+            if not items:
+                return
+            items_sorted = sorted(items, key=lambda it: it[1])
+            min_gap = bdy * 0.125
+            ys_pos = [it[1] for it in items_sorted]
+            for i in range(1, len(ys_pos)):
+                if ys_pos[i] - ys_pos[i - 1] < min_gap:
+                    ys_pos[i] = ys_pos[i - 1] + min_gap
+            y_hi = by1 - bdy * y_top_margin
+            y_lo = by0 + bdy * 0.16
+            if ys_pos[-1] > y_hi:
+                shift = ys_pos[-1] - y_hi
+                ys_pos = [y - shift for y in ys_pos]
+            if ys_pos[0] < y_lo:
+                top_target = min(y_hi, y_lo + min_gap * max(1, len(ys_pos) - 1))
+                ys_pos = list(np.linspace(y_lo, top_target, len(ys_pos)))
+
+            for (px, py, texto, is_target), ly in zip(items_sorted, ys_pos, strict=False):
                 ax_map.annotate(
-                    str(pf.properties.get("municipio", "")),
-                    (ox, oy),
-                    xytext=(8, dy_off),
-                    textcoords="offset points",
-                    fontsize=9.5,
-                    color="#1D4F85",
-                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.85, "pad": 1.4},
-                    zorder=8,
+                    texto,
+                    xy=(px, py),
+                    xytext=(label_x, ly),
+                    textcoords="data",
+                    ha=ha,
+                    va="center",
+                    fontsize=9.0 if not is_target else 9.4,
+                    fontweight="semibold" if is_target else "normal",
+                    color="#A6421A" if is_target else "#1D4F85",
+                    arrowprops={
+                        "arrowstyle": "-",
+                        "color": ORANGE if is_target else "#7A8694",
+                        "lw": 0.9 if is_target else 0.7,
+                        "shrinkA": 2,
+                        "shrinkB": 4,
+                    },
+                    bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.9, "pad": 1.3},
+                    zorder=9 if is_target else 8,
                 )
 
-        ax_map.scatter([tx], [ty], s=52, color=ORANGE, edgecolor="white", zorder=7)
-        ax_map.annotate(
-            f"{alvo_nome}\n({'local do óbito' if direcao == 'origens' else 'residência'})",
-            (tx, ty),
-            xytext=(14, -4),
-            textcoords="offset points",
-            fontsize=9.8,
-            color="#A6421A",
-            bbox={"facecolor": "white", "edgecolor": "none", "alpha": 0.88, "pad": 1.5},
-            zorder=9,
-        )
+        _place_column(left_items, bx0 + bdx * 0.025, "left", y_top_margin=0.10)
+        _place_column(right_items, bx1 - bdx * 0.025, "right", y_top_margin=0.22)
 
-    sel = [
-        pf for pf in projected if pf.properties.get("has_flow") or pf.properties.get("is_alvo")
-    ] or projected
-    xmin, ymin, xmax, ymax = _collection_bounds(sel)
-    dx = max(1.0, xmax - xmin)
-    dy = max(1.0, ymax - ymin)
-    padded_bounds = (xmin - 0.32 * dx, ymin - 0.22 * dy, xmax + 0.45 * dx, ymax + 0.22 * dy)
     anchor_ll = target_feats[0].rep_lonlat if target_feats else sel[0].rep_lonlat
     _draw_map_furniture(ax_map, padded_bounds, anchor_ll)
     fig.text(0.08, 0.81, "(a) Relação residência\u2013ocorrência", fontsize=11.5, color=INK)
