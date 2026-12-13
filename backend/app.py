@@ -26,12 +26,15 @@ from .routers import (
     mcp_bridge,
     predict,
     senatran,
+    sim_export,
     sim_only,
     sim_prelim,
     sim_temporal,
 )
 
-_HEAVY_PATHS = frozenset({"/api/predict", "/api/mcp", "/api/sim/temporal/outliers"})
+_HEAVY_PATHS = frozenset(
+    {"/api/predict", "/api/mcp", "/api/sim/temporal/outliers", "/api/sim/export/figure"}
+)
 
 
 def _setup_logging() -> None:
@@ -125,6 +128,7 @@ if settings.predict_active:
 app.include_router(sim_only.router)
 app.include_router(sim_temporal.router)
 app.include_router(sim_prelim.router)
+app.include_router(sim_export.router)
 app.include_router(senatran.router)
 
 
