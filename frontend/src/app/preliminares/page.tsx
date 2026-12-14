@@ -96,7 +96,7 @@ function FaixaAvisoPreliminar({ texto, dataExtracao }: { texto: string; dataExtr
     >
       <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "var(--attention)" }} />
       <div>
-        <p className="font-semibold" style={{ color: "var(--attention)" }}>
+        <p className="font-semibold" style={{ color: "var(--attention-ink)" }}>
           Dados preliminares — sujeitos a revisao
         </p>
         <p className="mt-0.5 text-xs" style={{ color: "var(--ink-2)" }}>
@@ -372,6 +372,13 @@ function PreliminaresContent() {
 
           <GraficoMoldura
             medidaId="padrao_mensal_consolidado_x_preliminar"
+            exportacaoAcademica={{
+              tipo: "preliminares_comparacao",
+              dimensao,
+              uf,
+              ano,
+              municipio,
+            }}
             legenda={
               <div className="flex flex-wrap gap-4 text-xs">
                 <LegendaLinha cor="var(--risk-5)" rotulo={rotuloConsolidado} />
@@ -454,7 +461,7 @@ function PreliminaresContent() {
                         <td className="px-3 py-2 tabular-nums">
                           <span
                             className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
-                            style={{ backgroundColor: "var(--attention-soft)", color: "var(--attention)" }}
+                            style={{ backgroundColor: "var(--attention-soft)", color: "var(--attention-ink)" }}
                           >
                             {pct(linha.completude_estimada)}
                           </span>

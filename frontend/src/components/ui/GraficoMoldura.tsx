@@ -1,10 +1,16 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import InfoTip from "@/components/InfoTip";
+import { BRAND_NAME, ViametriaMark } from "@/components/brand/ViametriaLogo";
 import type { TermoAjuda } from "@/content/ajuda";
 import { medidas, type MedidaId } from "@/content/medidas";
 import { metodo } from "@/content/metodo";
 import type { Leitura } from "@/lib/leitura";
 import { exportarPng } from "@/lib/exportar/rasterizar";
+import {
+  baixarFiguraAcademica,
+  type FormatoFiguraAcademica,
+  type ParametrosFiguraAcademica,
+} from "@/lib/exportar/academico";
 
 interface Props {
   medidaId: MedidaId;
@@ -26,6 +32,11 @@ interface Props {
    * 1 grafico do painel tinha exportacao; agora e um prop da moldura.
    */
   nomeArquivoPng?: string;
+  /**
+   * Quando informado, habilita exportação acadêmica via Matplotlib no backend
+   * (PNG 360 DPI + PDF vetorial), seguindo o padrão editorial do TCC II.
+   */
+  exportacaoAcademica?: ParametrosFiguraAcademica;
   className?: string;
 }
 
@@ -44,10 +55,12 @@ export default function GraficoMoldura({
   proveniencia,
   termoAjuda,
   nomeArquivoPng,
+  exportacaoAcademica,
   className,
 }: Props) {
   const molduraRef = useRef<HTMLDivElement>(null);
   const [exportacao, setExportacao] = useState<"pronta" | "exportando" | "sucesso" | "erro">("pronta");
+  const [formatoAtivo, setFormatoAtivo] = useState<FormatoFiguraAcademica>("png");
 
   useEffect(() => {
     if (exportacao !== "sucesso") return;
@@ -55,11 +68,18 @@ export default function GraficoMoldura({
     return () => clearTimeout(timeout);
   }, [exportacao]);
 
-  const aoExportar = async () => {
-    if (!molduraRef.current || !nomeArquivoPng || exportacao === "exportando") return;
+  const temExportacao = Boolean(exportacaoAcademica || nomeArquivoPng);
+
+  const aoExportar = async (formato: FormatoFiguraAcademica = "png") => {
+    if (!temExportacao || exportacao === "exportando") return;
+    setFormatoAtivo(formato);
     setExportacao("exportando");
     try {
-      await exportarPng(molduraRef.current, nomeArquivoPng);
+      if (exportacaoAcademica) {
+        await baixarFiguraAcademica({ ...exportacaoAcademica, formato, dpi: 360 }, nomeArquivoPng);
+      } else if (molduraRef.current && nomeArquivoPng) {
+        await exportarPng(molduraRef.current, nomeArquivoPng);
+      }
       setExportacao("sucesso");
     } catch {
       setExportacao("erro");
@@ -77,21 +97,47 @@ export default function GraficoMoldura({
           {medidas[medidaId]}
         </h3>
         <div className="flex shrink-0 items-center gap-2">
-          {nomeArquivoPng && (
+          {temExportacao && (
             <button
               type="button"
-              onClick={aoExportar}
+              onClick={() => aoExportar("png")}
               disabled={exportacao === "exportando"}
               className="text-[11px] underline disabled:opacity-50 rounded outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-1"
               style={{ color: "var(--brand)" }}
+              title={
+                exportacaoAcademica
+                  ? "Exportar figura acadêmica em PNG 360 DPI (Matplotlib)"
+                  : "Exportar captura PNG"
+              }
             >
-              {exportacao === "exportando" ? "Exportando..." : exportacao === "sucesso" ? "Exportado!" : "Exportar PNG"}
+              {exportacao === "exportando" && formatoAtivo === "png"
+                ? "Exportando..."
+                : exportacao === "sucesso" && formatoAtivo === "png"
+                  ? "Exportado!"
+                  : "Exportar PNG"}
+            </button>
+          )}
+          {exportacaoAcademica && (
+            <button
+              type="button"
+              onClick={() => aoExportar("pdf")}
+              disabled={exportacao === "exportando"}
+              aria-label={`Exportar ${medidaId} em PDF vetorial`}
+              className="text-[11px] underline disabled:opacity-50 rounded outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand)] focus-visible:ring-offset-1"
+              style={{ color: "var(--ink-2)" }}
+              title="Exportar figura acadêmica vetorial em PDF (Matplotlib)"
+            >
+              {exportacao === "exportando" && formatoAtivo === "pdf"
+                ? "PDF..."
+                : exportacao === "sucesso" && formatoAtivo === "pdf"
+                  ? "PDF!"
+                  : "PDF"}
             </button>
           )}
           {termoAjuda && <InfoTip termo={termoAjuda} variante="colchete" />}
         </div>
       </div>
-      {nomeArquivoPng && (
+      {temExportacao && (
         <p role="status" className={exportacao === "erro" ? "mb-2 text-xs" : "sr-only"}>
           {exportacao === "erro" && "Não foi possível exportar o gráfico. Tente novamente."}
           {exportacao === "exportando" && "Exportando figura PNG..."}
@@ -118,9 +164,18 @@ export default function GraficoMoldura({
       )}
 
       {proveniencia && (
-        <p className="num mt-2 text-[11px]" style={{ color: "var(--ink-3)" }}>
-          {proveniencia}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="num text-[11px]" style={{ color: "var(--ink-3)" }}>
+            {proveniencia}
+          </p>
+          <span
+            className="num inline-flex items-center gap-1.5 text-[11px] font-medium"
+            style={{ color: "var(--ink-3)" }}
+          >
+            <ViametriaMark size={14} decorative />
+            {BRAND_NAME}
+          </span>
+        </div>
       )}
     </div>
   );

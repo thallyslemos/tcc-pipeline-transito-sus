@@ -194,6 +194,20 @@ Resposta resumida `GET /api/dashboard/municipio/{cod}/serie-diaria`: `serie_diar
 - `media_diaria_geral`: `total_obitos / soma(dias_no_mes)` no período filtrado.
 - `mes_pico_media_diaria`: média diária do mês com maior contagem absoluta de óbitos.
 
+### 3.6 Contrato de exportação acadêmica em Matplotlib
+
+Endpoints dedicados para geração server-side de figuras prontas para publicação acadêmica (TCC, artigos SBC/ABNT) sem captura de elementos de navegação da interface:
+
+- `GET /api/sim/export/tipos` — retorna metadados do motor (`matplotlib`), projeção oficial (`EPSG:5880`), formatos suportados (`png`, `pdf`, `svg`), `dpi_padrao` (`360`) e catálogo das 17 figuras disponíveis.
+- `GET /api/sim/export/figure` — gera e devolve a figura no formato solicitado (`image/png`, `application/pdf` ou `image/svg+xml`) com `Content-Disposition: attachment` e cabeçalhos `X-Figure-Engine: matplotlib` e `X-Figure-DPI`.
+
+**Parâmetros principais:** `tipo` (obrigatório), `formato` (`png|pdf|svg`, padrão `png`), `dpi` (`150..600`, padrão `360`), `dimensao` (`ocorrencia|residencia`), `ano`, `ano_inicio`, `ano_fim`, `uf`, `regiao`, `tipo_veiculo`, `municipio`, `direcao` (`origens|destinos`), `top_n`, `min_obitos`, `escala` (`relative|total|vehicle_rate`), `modo_cor` (`classes_fixas|linear`), `modo_temporal` (`obitos|media_diaria`), `ordenar_por` (`obitos|taxa_100mil|taxa_veicular`).
+
+**Garantias metodológicas e cartográficas:**
+- Consome exatamente as mesmas funções/consultas dos endpoints `/api/sim/*` (fonte única de verdade).
+- Mapas coropléticos e de fluxos usam projeção analítica **SIRGAS 2000 / Brazil Polyconic (`EPSG:5880`)** sobre o elipsoide GRS 1980, com seta de Norte geográfico real, barra de escala métrica em km e hachura (`////`) para municípios sem registro no recorte.
+- Saídas vetoriais usam fontes Type 42 (`pdf.fonttype = 42`) e texto editável em SVG (`svg.fonttype = 'none'`).
+
 ### 4.3 Frontend (frontend/src/app/)
 
 | Página | Status | Filtros |

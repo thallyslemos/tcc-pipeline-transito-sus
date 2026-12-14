@@ -107,9 +107,13 @@ peso já produz, e serifa misturada a sans reduz a velocidade de varredura numa
 tela densa. Duas famílias — Sans e Mono. *Decisão reversível: reativar é uma
 linha no carregamento da fonte.*
 
-**D-2 · Manual de marca** (símbolo, área de reserva, versões proibidas,
-regras de aplicação do *wordmark*). Um lockup simples no topo do menu resolve;
-o resto é entregável de identidade visual, não de sistema de vigilância.
+**D-2 · Manual de marca extenso → evoluído na v2.2 para identidade enxuta Viametria.**
+Na v2.1 o manual extenso foi cortado para priorizar os componentes de leitura. Na
+**v2.2**, o placeholder provisório (`SUS / Trânsito no SUS`) foi substituído pela
+identidade proprietária **Viametria — Inteligência em Saúde Viária** (`V1 · T1 · D3 · --risk-5`):
+- **Símbolo V1 (Clássica):** `V` convergente (`--ink`) + régua graduada de dois degraus (`--brand`) + ponto focal circular (`--risk-5`).
+- **Exceção controlada de cor:** `--risk-5` aparece exclusivamente no ponto focal circular do símbolo como assinatura do dado medido; no restante da interface, a regra *“Dado preenche. Interface traça.”* permanece intacta.
+- **Entregáveis enxutos e implementáveis:** §14 em `DESIGN_SYSTEM.md`, ativos SVG em `design/marca/`, favicon adaptativo em `frontend/src/app/icon.svg` e componente reutilizável `ViametriaLogo.tsx`.
 
 **D-3 · A tela "Painel Redesenhado v1"** (`referencia/03`) foi descartada em
 favor da v2, que já incorpora a barra de recorte e a separação de camadas de

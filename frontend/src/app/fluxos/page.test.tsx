@@ -1,4 +1,4 @@
-import { render, screen, waitFor, fireEvent } from "@testing-library/react";
+import { act, render, screen, waitFor, fireEvent } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import FluxosPage from "./page";
@@ -112,7 +112,9 @@ async function typeAndSelect(searchText: string, municipioName: string) {
     () => expect(screen.getAllByText(municipioName).length).toBeGreaterThan(0),
     { timeout: 1500 }
   );
-  fireEvent.mouseDown(screen.getAllByText(municipioName)[0]);
+  await act(async () => {
+    fireEvent.mouseDown(screen.getAllByText(municipioName)[0]);
+  });
 }
 
 describe("FluxosPage", () => {

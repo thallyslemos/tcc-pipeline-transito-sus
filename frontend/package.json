@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:matriz": "playwright test e2e/matriz-interface.spec.ts",
+    "test:e2e:evidencias": "TCC_EVIDENCIAS_INTERFACE=1 playwright test e2e/matriz-interface.spec.ts"
   },
   "dependencies": {
     "@deck.gl/core": "^9.3.10",
@@ -17,18 +19,19 @@
     "clsx": "^2.1.1",
     "html-to-image": "^1.11.13",
     "lucide-react": "^0.577.0",
-    "maplibre-gl": "^5.19.0",
-    "next": "latest",
+    "maplibre-gl": "^5.24.1",
+    "next": "^16.5.1",
     "react": "latest",
     "react-dom": "latest",
     "recharts": "latest",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "latest",
     "@testing-library/dom": "^10.4.1",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "~6.9.1",
     "@testing-library/react": "^16.3.2",
     "@types/node": "latest",
     "@types/react": "latest",
@@ -38,6 +41,6 @@
     "postcss": "latest",
     "tailwindcss": "latest",
     "typescript": "latest",
-    "vitest": "^4.0.18"
+    "vitest": "^4.1.12"
   }
 }

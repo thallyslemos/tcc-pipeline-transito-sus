@@ -1,6 +1,6 @@
 /* =============================================================================
-   V01–V89 · Design System v2.1 (adaptado)
-   Fonte única de verdade de cor, tipografia e geometria.
+   Viametria · Design System v2.2 (Inteligência em Saúde Viária · CID-10 V01–V89)
+   Fonte única de verdade de cor, tipografia, geometria e marca.
 
    REGRA DE OURO
    Dado preenche. Interface traça.
@@ -10,6 +10,8 @@
    ÍCONE ou TEXTO. Nenhuma cor cruza a fronteira. É isso que permite dois
    vermelhos coexistirem sem ambiguidade: o de dado nunca contorna, o de
    interface nunca preenche.
+   Exceção delimitada de marca (§14): no símbolo vetorial da Viametria (V1),
+   --risk-5 colore apenas o ponto focal circular central (r = 2,4 no viewBox 48).
 
    Nenhum hexadecimal deve existir fora deste arquivo e de src/lib/theme/.
    ============================================================================= */
@@ -27,7 +29,7 @@
   --hairline:  #C9C9C3;   /* divisória interna, contorno de feição no mapa */
   --ink:       #22262B;   /* texto primário            · 15,2:1 no branco  */
   --ink-2:     #5B6169;   /* texto secundário e notas  ·  6,3:1 AA         */
-  --ink-3:     #838A92;   /* rótulo mono, meta         ·  3,5:1 AA-large   */
+  --ink-3:     #656B73;   /* rótulo mono, meta         ·  5,4:1 AA         */
 
   /* ---- institucional · SÓ interface, nunca codifica valor -------------- */
   --brand:      #2F5C93;
@@ -106,7 +108,7 @@
 [data-theme="dark"], .dark {
   --canvas:   #16181B;   --surface:  #1D2024;   --sunken:   #22262B;
   --border:   #2E3238;   --hairline: #3D424A;
-  --ink:      #EDEDEA;   --ink-2:    #A9AEB4;   --ink-3:    #7C838B;
+  --ink:      #EDEDEA;   --ink-2:    #A9AEB4;   --ink-3:    #9399A1;
 
   --brand:      #7FA8DA;  --brand-ink: #A8C4E6;
   --brand-soft: rgba(127, 168, 218, 0.14);

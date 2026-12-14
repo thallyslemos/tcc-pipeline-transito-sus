@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { Menu } from "lucide-react";
+import ViametriaLogo, {
+  BRAND_DESCRIPTOR,
+  BRAND_NAME,
+} from "@/components/brand/ViametriaLogo";
 import Sidebar from "./Sidebar";
 
 export default function AppShell({ children }: { children: React.ReactNode }) {
@@ -42,8 +46,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <div className="text-sm font-medium" style={{ color: "var(--ink-2)" }}>
-            Acidentes de Transito no SUS
+          <ViametriaLogo variante="compacto" className="lg:hidden" />
+          <div className="hidden text-sm font-medium lg:block" style={{ color: "var(--ink-2)" }}>
+            {BRAND_NAME} · {BRAND_DESCRIPTOR}
           </div>
         </header>
 

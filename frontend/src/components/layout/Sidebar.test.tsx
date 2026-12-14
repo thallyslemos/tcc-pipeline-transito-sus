@@ -44,10 +44,13 @@ describe('Sidebar Component', () => {
   });
 
   it('should display the logo correctly', () => {
-    render(<Sidebar open={true} onClose={() => {}} />);
-    
-    expect(screen.getByText('SUS')).toBeInTheDocument();
-    expect(screen.getByText('Trânsito no SUS')).toBeInTheDocument();
+    const { container } = render(<Sidebar open={true} onClose={() => {}} />);
+
+    expect(screen.getByText('Viametria')).toBeInTheDocument();
+    expect(screen.getByText('Inteligência em Saúde Viária')).toBeInTheDocument();
+    expect(container.querySelector('svg[viewBox="0 0 48 48"]')).toBeInTheDocument();
+    expect(screen.queryByText('SUS')).not.toBeInTheDocument();
+    expect(screen.queryByText('Trânsito no SUS')).not.toBeInTheDocument();
   });
 
   it('should have the correct visibility based on open prop', () => {

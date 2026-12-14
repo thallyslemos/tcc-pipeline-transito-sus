@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Viametria">
+  <polygon fill="#EDEDEA" points="7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40"/>
+  <rect fill="#7FA8DA" x="18.5" y="9" width="11" height="2.4" rx="0.7"/>
+  <rect fill="#7FA8DA" x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"/>
+  <circle fill="#E08C5E" cx="24" cy="22" r="2.4"/>
+</svg>

@@ -16,11 +16,12 @@ export default function SeloQualidade({ entrada, className }: Props) {
   const texto = textoQualidade(entrada);
   return (
     <span
+      role="img"
       className={`inline-flex items-center ${className ?? ""}`}
       title={texto}
       aria-label={texto}
     >
-      <AlertCircle className="h-3 w-3" style={{ color: "var(--attention)" }} strokeWidth={2.2} />
+      <AlertCircle aria-hidden="true" className="h-3 w-3" style={{ color: "var(--attention)" }} strokeWidth={2.2} />
     </span>
   );
 }

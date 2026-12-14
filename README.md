@@ -1,9 +1,17 @@
-## Pipeline Analítico de Acidentes de Trânsito no SUS
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="design/marca/viametria-lockup-horizontal-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="design/marca/viametria-lockup-horizontal.svg" />
+    <img alt="Viametria — Inteligência em Saúde Viária" src="design/marca/viametria-lockup-horizontal.svg" width="320" />
+  </picture>
+</p>
 
-**TCC — Bacharelado em Sistemas de Informação, IFBA Campus Vitória da Conquista**
+## Viametria — Inteligência em Saúde Viária
 
-Impacto econômico e macrotendências de acidentes de trânsito no SUS, com Engenharia
-de Dados (DuckDB), IA Preditiva (TimesFM) e interface conversacional (MCP + Ollama).
+**Análise multidimensional nacional dos efeitos do trânsito na saúde pública, com granularidade municipal e denominadores auditáveis.**  
+*TCC — Bacharelado em Sistemas de Informação, IFBA Campus Vitória da Conquista*
+
+Plataforma de evidência epidemiológica e Engenharia de Dados (DuckDB + Parquet + FastAPI + Next.js), com análise espacial e temporal sobre microdados do DATASUS, enriquecimento IBGE/SENATRAN, séries preditivas (TimesFM) e interface conversacional (MCP + Ollama).
 
 ![Demo da interface do painel SUS](assets/ui-sus-pipeline.gif)
 
@@ -88,6 +96,8 @@ uv run ruff format .       # formatação
 
 | Documento | Descrição |
 |-----------|-----------|
+| **[design/DESIGN_SYSTEM.md](design/DESIGN_SYSTEM.md)** | Design System v2.2 da **Viametria** — paleta, tipografia, componentes, regras de leitura e identidade visual (`design/marca/`) |
+| **[design/design-system.html](design/design-system.html)** | Referência visual interativa (claro/escuro/P&B) da marca e dos componentes do sistema |
 | **[docs/SETUP.md](docs/SETUP.md)** | Guia completo de configuração local (Windows/macOS/Linux), comandos do dia a dia, solução de problemas |
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | Arquitetura do pipeline (Medallion), modelo de dados Gold, integração IBGE, MCP Server, diagramas Mermaid |
 | **[docs/FINANCEIRO.md](docs/FINANCEIRO.md)** | Metodologia de cálculos financeiros (SIA/PA), significado de `PA_VALAPR`, limitações conhecidas |

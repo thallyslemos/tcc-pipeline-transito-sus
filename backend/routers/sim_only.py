@@ -479,9 +479,19 @@ async def municipios(
     )
     if search:
         term = _text(search)
-        clauses.append(
-            f"(LOWER(municipio) LIKE LOWER('%{term}%') OR cod_mun_ibge_6 LIKE '%{term}%')"
-        )
+        if term:
+            digits = "".join(c for c in term if c.isdigit())
+            if len(digits) >= 6 and digits == term:
+                clauses.append(
+                    f"(cod_mun_ibge_6 = '{digits[:6]}' "
+                    f"OR CAST(cod_mun_ibge AS VARCHAR) = '{digits}')"
+                )
+            else:
+                clauses.append(
+                    f"(LOWER(municipio) LIKE LOWER('%{term}%') "
+                    f"OR cod_mun_ibge_6 LIKE '%{term}%' "
+                    f"OR CAST(cod_mun_ibge AS VARCHAR) LIKE '%{term}%')"
+                )
     where = " AND ".join(clauses)
     offset = (page - 1) * page_size
     if ano is not None:

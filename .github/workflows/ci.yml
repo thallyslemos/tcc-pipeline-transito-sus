@@ -86,3 +86,49 @@ jobs:
           push: false
           cache-from: type=gha,scope=frontend
           cache-to: type=gha,mode=max,scope=frontend
+
+  e2e-interface:
+    name: Interface E2E (Playwright smoke + Axe)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-22.04
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.10.7"
+          enable-cache: true
+
+      - name: Instalar dependencias backend
+        run: uv sync --frozen
+
+      - name: Gerar amostra deterministica local
+        run: uv run python -m data-pipeline.run --sample
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias frontend e Chromium
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Executar smoke E2E e evidencias em falha
+        working-directory: frontend
+        run: npx playwright test e2e/sim.spec.ts --grep "sobre|metadados"
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+
+      - name: Publicar traces e capturas em caso de falha
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-evidencias
+          path: frontend/test-results/
+          retention-days: 7

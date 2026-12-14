@@ -1,7 +1,7 @@
-# V01–V89 · Design System v2.1
+# Viametria · Design System v2.2
 
-Especificação de interface do sistema de vigilância de mortalidade viária
-(SIM/DATASUS · IBGE · SENATRAN — recorte CID-10 V01–V89).
+Especificação de interface e identidade visual da **Viametria — Inteligência em Saúde Viária**
+(análise multidimensional nacional sobre os efeitos do trânsito na saúde pública, com granularidade municipal · SIM/DATASUS · IBGE · SENATRAN · recorte CID-10 V01–V89).
 
 Esta é a **versão adaptada e enxugada** da proposta gerada no Claude Design.
 O que foi mantido, corrigido e cortado está registrado em `DECISOES.md`.
@@ -59,6 +59,10 @@ Corolários que devem ser respeitados literalmente:
 - Um estado de erro não é um preenchimento vermelho: é uma régua de 1,5px em
   `--alert`, um ícone e texto. O vermelho da rampa (`--risk-5`) continua livre
   para significar "alta mortalidade" sem que ninguém leia "erro".
+- **Exceção delimitada de marca (§14):** no símbolo vetorial da **Viametria**,
+  `--risk-5` aparece exclusivamente no ponto focal circular (`r = 2,4` no
+  `viewBox 48×48`), representando o dado medido no centro do instrumento. Em
+  todo o restante da interface a regra permanece estrita.
 
 ---
 
@@ -491,3 +495,50 @@ Registre como decisão explícita, não como omissão:
 - não deixa a escala do mapa variar com o filtro;
 - não escreve frase causal a partir de dado observacional;
 - não mostra dado preliminar junto do consolidado sem marcação.
+
+---
+
+## 14 · Identidade Visual — Viametria
+
+Adicionada na versão **v2.2** para substituir o placeholder genérico `SUS / Trânsito no SUS`
+por uma marca proprietária compatível com abrangência nacional, granularidade municipal e
+análise multidimensional dos efeitos do trânsito na saúde pública.
+
+### 14.1 Arquitetura da marca
+
+| Elemento | Especificação aprovada | Regra de uso |
+|---|---|---|
+| **Nome oficial** | `Viametria` | Sempre em palavra única em textos, URLs e citações científicas (nunca *Via Metria*). |
+| **Wordmark (T1 · Editorial)** | `Viametria` · `IBM Plex Sans 600` · `letter-spacing: -0,025em` | Caixa alta-e-baixa (*Title Case*), cor `--ink`. |
+| **Descritor (D3)** | `Inteligência em Saúde Viária` | `IBM Plex Mono` caixa-alta (`letter-spacing: 0,08em`) em lockups amplos/capas; `IBM Plex Sans 11px` em `--ink-2` na sidebar (`248px`). |
+| **Símbolo (V1 · Clássica)** | `viewBox="0 0 48 48"` · `V` convergente sólido + régua graduada de 2 níveis + ponto focal circular | Constrói em geometria pura a interseção entre pistas viárias (`V`), escala estatística (régua central) e dado observado (ponto focal). |
+
+### 14.2 Anatomia vetorial e tokens do símbolo (V1)
+
+O símbolo nunca usa hexadecimais avulsos em código React/CSS — consome diretamente os tokens
+de `tokens.css`, adaptando-se automaticamente aos temas claro e escuro:
+
+| Forma (`viewBox="0 0 48 48"`) | Coordenadas canônicas | Token (claro → escuro) | Papel semiótico |
+|---|---|---|---|
+| Braços convergentes (`<polygon>`) | `7,9 12.6,9 24,32.56 35.4,9 41,9 26,40 22,40` | `--ink` (`#22262B` → `#EDEDEA`) | Vias convergentes / inicial `V` (Via · Vida · V01–V89) |
+| Barra superior da régua (`<rect>`) | `x="18.5" y="9" width="11" height="2.4" rx="0.7"` | `--brand` (`#2F5C93` → `#7FA8DA`) | Escala / marcação viária |
+| Barra intermediária (`<rect>`) | `x="20.3" y="14.8" width="7.4" height="2.4" rx="0.7"` | `--brand` (`#2F5C93` → `#7FA8DA`) | Granularidade / convergência métrica |
+| Ponto focal (`<circle>`) | `cx="24" cy="22" r="2.4"` | `--risk-5` (`#9E3E24` → `#E08C5E`) | Dado medido no eixo do instrumento (exceção delimitada de marca) |
+
+Em **impressão P&B** (`monocromatico`), todas as quatro primitivas convergem para `#111111`
+(ou `--ink`), preservando contraste e leitura integral sem depender de cor.
+
+### 14.3 Versões, área de respiro e usos proibidos
+
+- **Versões oficiais** (ativos vetoriais em `design/marca/` e componente React em `frontend/src/components/brand/ViametriaLogo.tsx`):
+  1. **Horizontal (`sidebar` / `horizontal`)**: símbolo à esquerda + wordmark `Viametria` + descritor `Inteligência em Saúde Viária`.
+  2. **Empilhado (`empilhado`)**: símbolo centralizado acima do wordmark e descritor — uso em capas, slides e documentação.
+  3. **Compacto (`compacto`)**: símbolo `22px` + wordmark `Viametria` — uso em cabeçalhos móveis e rodapés de figuras exportadas.
+  4. **Símbolo isolado (`ViametriaMark` / `icon.svg`)**: favicon adaptativo (`16px` / `32px`), ícone de aplicativo e selo minimalista (`14px`–`18px`).
+- **Área de respiro mínima:** `6u` no grid de `48×48` (~12,5% da largura do símbolo) ao redor da marca.
+- **Tamanho mínimo:** `16px` para o símbolo isolado; `28px` de altura para o lockup horizontal com descritor.
+- **Usos proibidos:**
+  - não separar o nome em duas palavras (*Via Metria*);
+  - não aplicar sombra, *glow*, contorno adicional ou gradientes no símbolo;
+  - não recolorir o símbolo com cores fora de `--ink`, `--brand`, `--risk-5` (ou monocromático `--ink`);
+  - não voltar a usar a sigla `SUS` isolada como ícone principal do sistema.

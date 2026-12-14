@@ -199,7 +199,16 @@ function MunicipioContent() {
             />
             <KpiStat rotulo="Dimensao" valor={detail.dimensao} denominador="Papel geografico" termoAjuda="dimensao_ocorrencia_residencia" />
           </div>
-          <GraficoMoldura medidaId="serie_mensal_obitos" leitura={leituraSerie}>
+          <GraficoMoldura
+            medidaId="serie_mensal_obitos"
+            leitura={leituraSerie}
+            exportacaoAcademica={{
+              tipo: "municipio_serie",
+              municipio: detail.cod_mun_ibge,
+              dimensao,
+              ano,
+            }}
+          >
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={detail.serie_mensal}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
